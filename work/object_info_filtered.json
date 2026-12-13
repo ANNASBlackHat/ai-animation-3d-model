@@ -1,0 +1,6176 @@
+{
+ "ApplyTextureToMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "base_color": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "optional": {
+    "metallic": [
+     "IMAGE",
+     {}
+    ],
+    "roughness": [
+     "IMAGE",
+     {}
+    ],
+    "occlusion": [
+     "IMAGE",
+     {}
+    ],
+    "normal_map": [
+     "IMAGE",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "base_color"
+   ],
+   "optional": [
+    "metallic",
+    "roughness",
+    "occlusion",
+    "normal_map"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ApplyTextureToMesh",
+  "display_name": "Apply Texture to Mesh",
+  "description": "Attaches baked texture IMAGEs to a mesh's UV layout for SaveGLB. Feed the SAME mesh you baked",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/texturing",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "BakeNormalMapFromMesh": {
+  "input": {
+   "required": {
+    "low_poly": [
+     "MESH",
+     {}
+    ],
+    "high_poly": [
+     "MESH",
+     {}
+    ],
+    "resolution": [
+     "INT",
+     {
+      "display_name": "resolution",
+      "default": 1024,
+      "min": 64,
+      "max": 8192,
+      "step": 64
+     }
+    ],
+    "cage_distance": [
+     "FLOAT",
+     {
+      "tooltip": "Surface search band, as a fraction of the bounding box diagonal. Raise for wrong/missing patches under heavy decimation; lower if it grabs across gaps.",
+      "default": 0.05,
+      "min": 0.001,
+      "max": 0.5,
+      "step": 0.001
+     }
+    ],
+    "ignore_backfaces": [
+     "BOOLEAN",
+     {
+      "tooltip": "Skip high-poly surfaces facing away from the texel, so crevices/enclosed spaces don't grab the opposite wall. Disable only if the high-poly winding is inconsistent.",
+      "default": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "low_poly",
+    "high_poly",
+    "resolution",
+    "cage_distance",
+    "ignore_backfaces"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "normal_map"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "BakeNormalMapFromMesh",
+  "display_name": "Bake Normal Map from Mesh",
+  "description": "Bakes a tangent-space normal map (glTF/OpenGL +Y) from a high-poly mesh into a low-poly's UV layout, capturing detail lost during decimation. Feed the UV-unwrapped low_poly and the high_poly it was decimated from. Outputs an image for Apply Texture To Mesh's normal_map input.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/texturing",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "BakeTextureFromVoxel": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "voxel_colors": [
+     "VOXEL",
+     {}
+    ],
+    "texture_size": [
+     "INT",
+     {
+      "display_name": "resolution",
+      "tooltip": "Square UV atlas resolution.",
+      "default": 2048,
+      "min": 64,
+      "max": 8192
+     }
+    ]
+   },
+   "optional": {
+    "reference_mesh": [
+     "MESH",
+     {
+      "tooltip": "Optional dense pre-decimation mesh; back-projects each texel onto its true surface before sampling, removing faceted baking on coarse meshes."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "voxel_colors",
+    "texture_size"
+   ],
+   "optional": [
+    "reference_mesh"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "IMAGE",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "base_color",
+   "metallic",
+   "roughness"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "BakeTextureFromVoxel",
+  "display_name": "Bake Texture From Voxel",
+  "description": "Bakes PBR textures onto the mesh's existing UV layout (trilinear-sample the sparse voxel volume). Does NOT unwrap \u2014 connect a UV unwrap node upstream. Outputs base_color + metallic/roughness grayscale IMAGEs (black if no PBR); feed them to ApplyTextureToMesh (SAME mesh) for SaveGLB.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/texturing",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "BriaGuidedRemoveBackground": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "What to keep, drop or narrow to, such as 'the person with the mat and the plant', 'the woman at her desk without the lamp' or 'only the chair'. A prompt that matches nothing returns a fully transparent image.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "moderation": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Moderation settings",
+      "options": [
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "visual_input_moderation": [
+           "BOOLEAN",
+           {
+            "default": false
+           }
+          ],
+          "visual_output_moderation": [
+           "BOOLEAN",
+           {
+            "default": false
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image",
+    "prompt",
+    "moderation"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "BriaGuidedRemoveBackground",
+  "display_name": "Bria Guided Remove Background",
+  "description": "Remove the background from an image with Bria, keeping what the prompt describes. The original pixels come back at full resolution with a new alpha channel. For a plain cutout, Bria Remove Image Background costs less.",
+  "python_module": "comfy_api_nodes.nodes_bria",
+  "category": "partner/image/Bria",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.0429}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "DA3GeometryToMesh": {
+  "input": {
+   "required": {
+    "da3_geometry": [
+     "DA3_GEOMETRY",
+     {}
+    ],
+    "batch_index": [
+     "INT",
+     {
+      "tooltip": "Which image of a batch to convert. Per-image vertex counts differ so batches cannot be stacked.",
+      "default": 0,
+      "min": 0,
+      "max": 4096
+     }
+    ],
+    "decimation": [
+     "INT",
+     {
+      "tooltip": "Vertex stride. 1 = full resolution, 2 = half, etc.",
+      "default": 1,
+      "min": 1,
+      "max": 8
+     }
+    ],
+    "discontinuity_threshold": [
+     "FLOAT",
+     {
+      "tooltip": "Drop triangles whose 3x3 depth span exceeds this fraction. 0 = off.",
+      "default": 0.04,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "confidence_threshold": [
+     "FLOAT",
+     {
+      "tooltip": "Exclude pixels whose per-image normalised confidence is below this value (0 = keep all, 1 = keep only the single most confident pixel). Used when the geometry has a confidence map (Small/Base models).",
+      "default": 0.1,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "use_sky_mask": [
+     "BOOLEAN",
+     {
+      "tooltip": "Exclude sky-probability pixels (sky >= 0.5) from the mesh. Used when the geometry has a sky map (Mono/Metric models).",
+      "default": true
+     }
+    ],
+    "texture": [
+     "BOOLEAN",
+     {
+      "tooltip": "Use the source image as a base color texture.",
+      "default": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "da3_geometry",
+    "batch_index",
+    "decimation",
+    "discontinuity_threshold",
+    "confidence_threshold",
+    "use_sky_mask",
+    "texture"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MESH"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "DA3GeometryToMesh",
+  "display_name": "Convert DA3 Geometry to Mesh",
+  "description": "Convert a depth map into a triangulated 3D mesh.",
+  "python_module": "comfy_extras.nodes_depth_anything_3",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "da3",
+   "depth anything",
+   "mesh",
+   "geometry",
+   "3d",
+   "triangulate"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "DecimateMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "target_face_count": [
+     "INT",
+     {
+      "tooltip": "Target max faces. 0 disables.",
+      "default": 200000,
+      "min": 0,
+      "max": 50000000
+     }
+    ],
+    "placement_mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "display_name": "placement_mode",
+      "tooltip": "midpoint: cumesh-faithful (recommended). qem: QEM-optimal placement.",
+      "options": [
+       {
+        "key": "midpoint",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "qem",
+        "inputs": {
+         "required": {
+          "line_quadric_weight": [
+           "FLOAT",
+           {
+            "tooltip": "Per-edge line-quadric weight; preserves sharp ridges/valleys. 0 = off.",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 100.0,
+            "step": 0.1
+           }
+          ],
+          "feature_edge_quadric_weight": [
+           "FLOAT",
+           {
+            "tooltip": "Extra quadric weight on dihedral feature edges (creases). 0 = off.",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1000.0,
+            "step": 1.0
+           }
+          ],
+          "feature_edge_min_dihedral_deg": [
+           "FLOAT",
+           {
+            "tooltip": "Minimum dihedral angle (degree) to count an edge as a feature edge.",
+            "default": 30.0,
+            "min": 0.0,
+            "max": 180.0,
+            "step": 1.0
+           }
+          ],
+          "clamp_v_to_edge": [
+           "BOOLEAN",
+           {
+            "tooltip": "Project the QEM-optimal position onto the collapsed edge segment.",
+            "default": true
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "unique_id": [
+     "UNIQUE_ID"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "target_face_count",
+    "placement_mode"
+   ],
+   "hidden": [
+    "unique_id"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "DecimateMesh",
+  "display_name": "Decimate Mesh",
+  "description": "Simplifies a mesh to a target face count using QEM, on the active compute device. 'midpoint' is the cumesh-faithful preset (best quality, preserves thin features / hair); 'qem' places vertices at the QEM optimum with line/feature-edge controls. Output stays welded.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3Conditioning": {
+  "input": {
+   "required": {
+    "clip_vision": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-H/16+."
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "SDF grid of this stage; use the model of the same resolution. The images are also encoded for the later stages.",
+      "default": "512",
+      "multiselect": false,
+      "options": [
+       "512",
+       "1024",
+       "1536"
+      ]
+     }
+    ],
+    "mesh": [
+     "MESH",
+     {
+      "tooltip": "The coarse mesh in the orientation of the front image."
+     }
+    ],
+    "front_image": [
+     "IMAGE",
+     {
+      "tooltip": "The front image, aligned with the mesh. Clay renders or normal-map images give the most surface detail; detail that is only painted in a colour photo is mostly lost."
+     }
+    ]
+   },
+   "optional": {
+    "front_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask, e.g. from Remove Background. Without one the whole image is the subject."
+     }
+    ],
+    "left_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's left side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "left_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the left image.",
+      "advanced": true
+     }
+    ],
+    "back_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's back side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "back_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the back image.",
+      "advanced": true
+     }
+    ],
+    "right_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's right side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "right_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the right image.",
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision",
+    "resolution",
+    "mesh",
+    "front_image"
+   ],
+   "optional": [
+    "front_mask",
+    "left_image",
+    "left_mask",
+    "back_image",
+    "back_mask",
+    "right_image",
+    "right_mask"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3Conditioning",
+  "display_name": "Direct3D-V3 Conditioning",
+  "description": "Encodes the images and voxelizes the mesh into the sparse structure of the first Direct3D-V3 stage. The stages are 512, 1024 and 1536, each with its own model; the cascade can start at any of them, and Direct3D-V3 Upsample Stage sets up the later ones.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/conditioning/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3Decode": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3Decode",
+  "display_name": "Direct3D-V3 Decode",
+  "description": "Extracts the surface of the sampled SDF (Surface Nets) in the frame of the input mesh.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/latent/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3UpsampleStage": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {
+      "tooltip": "The positive of the previous stage."
+     }
+    ],
+    "samples": [
+     "LATENT",
+     {
+      "tooltip": "The previous stage's sampled latent."
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "SDF grid of this stage; use the model of the same resolution.",
+      "default": "1024",
+      "multiselect": false,
+      "options": [
+       "1024",
+       "1536"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "samples",
+    "resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3UpsampleStage",
+  "display_name": "Direct3D-V3 Upsample Stage",
+  "description": "Sets up the next stage of the cascade from the previous stage's sampled latent: decodes it and voxelizes it at the higher resolution, with the image features of the first stage.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/conditioning/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "EmptyTrellis2LatentStructure": {
+  "input": {
+   "required": {
+    "batch_size": [
+     "INT",
+     {
+      "tooltip": "The number of latent images in the batch.",
+      "default": 1,
+      "min": 1,
+      "max": 4096
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "batch_size"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "EmptyTrellis2LatentStructure",
+  "display_name": "Empty Trellis2 Latent Structure",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/latent/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "GetMeshInfo": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ]
+   },
+   "hidden": {
+    "unique_id": [
+     "UNIQUE_ID"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh"
+   ],
+   "hidden": [
+    "unique_id"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH",
+   "STRING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "mesh",
+   "info"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "GetMeshInfo",
+  "display_name": "Get Mesh Info",
+  "description": "",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "LoadBackgroundRemovalModel": {
+  "input": {
+   "required": {
+    "bg_removal_name": [
+     "COMBO",
+     {
+      "tooltip": "The model used to remove backgrounds from images",
+      "multiselect": false,
+      "options": []
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "bg_removal_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "BACKGROUND_REMOVAL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "bg_model"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "LoadBackgroundRemovalModel",
+  "display_name": "Load Background Removal Model",
+  "description": "",
+  "python_module": "comfy_extras.nodes_bg_removal",
+  "category": "model/loaders",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "LoadMoGeModel": {
+  "input": {
+   "required": {
+    "model_name": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": []
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MOGE_MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MOGE_MODEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "LoadMoGeModel",
+  "display_name": "Load MoGe Model",
+  "description": "",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "model/loaders",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MediaPipeFaceMeshVisualize": {
+  "input": {
+   "required": {
+    "face_landmarks": [
+     "FACE_LANDMARKS",
+     {}
+    ],
+    "connections": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "'all' = oval+eyes+brows+lips+irises+nose. 'fill' = solid face_oval polygon (silhouette mask). 'custom' = toggle each feature individually (including 'tesselation', the full 2547-edge wireframe).",
+      "options": [
+       {
+        "key": "all",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "fill",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "custom",
+        "inputs": {
+         "required": {
+          "face_oval": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'face_oval' connection set.",
+            "default": true
+           }
+          ],
+          "lips": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'lips' connection set.",
+            "default": true
+           }
+          ],
+          "left_eye": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'left_eye' connection set.",
+            "default": true
+           }
+          ],
+          "right_eye": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'right_eye' connection set.",
+            "default": true
+           }
+          ],
+          "left_eyebrow": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'left_eyebrow' connection set.",
+            "default": true
+           }
+          ],
+          "right_eyebrow": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'right_eyebrow' connection set.",
+            "default": true
+           }
+          ],
+          "irises": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'irises' connection set.",
+            "default": true
+           }
+          ],
+          "nose": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'nose' connection set.",
+            "default": true
+           }
+          ],
+          "tesselation": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw the 'tesselation' connection set.",
+            "default": false
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "color": [
+     "COLOR",
+     {
+      "default": "#00ff00",
+      "socketless": true
+     }
+    ],
+    "thickness": [
+     "INT",
+     {
+      "tooltip": "Edge line thickness in pixels. 0 disables edge drawing.",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "step": 1
+     }
+    ],
+    "point_size": [
+     "INT",
+     {
+      "tooltip": "Landmark dot radius in pixels. 0 disables point drawing.",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "step": 1
+     }
+    ]
+   },
+   "optional": {
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "If not connected, a black canvas will be used."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "face_landmarks",
+    "connections",
+    "color",
+    "thickness",
+    "point_size"
+   ],
+   "optional": [
+    "image"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MediaPipeFaceMeshVisualize",
+  "display_name": "Visualize Face Landmarks (MediaPipe)",
+  "description": "Draws face landmarks mesh on the input image.",
+  "python_module": "comfy_extras.nodes_mediapipe",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "face",
+   "facial",
+   "mediapipe",
+   "face landmark",
+   "face mesh",
+   "blazeface",
+   "face detection",
+   "visualize"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MergeMeshes": {
+  "input": {
+   "required": {
+    "meshes": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "mesh": [
+          "MESH",
+          {}
+         ]
+        }
+       },
+       "prefix": "mesh",
+       "min": 2,
+       "max": 50
+      }
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "meshes"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MergeMeshes",
+  "display_name": "Merge Meshes",
+  "description": "Concatenate N meshes into one by offsetting face indices and stacking verts, faces, uvs, and colors.",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshSmoothNormals": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "crease_angle": [
+     "FLOAT",
+     {
+      "tooltip": "Edges whose dihedral angle exceeds this value (degrees) stay hard (vertices are split). 180 = fully smooth; lower preserves sharp edges (e.g. ~30-60 for hard-surface).",
+      "default": 180.0,
+      "min": 0.0,
+      "max": 180.0,
+      "step": 1.0
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "crease_angle"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshSmoothNormals",
+  "display_name": "Smooth Mesh Normals",
+  "description": "Compute smooth per-vertex normals and attach them to the mesh. Meshes without normals are shaded flat (per-face) by glTF viewers; this makes them shade smoothly. With crease_angle below 180, edges sharper than the threshold are kept hard by splitting vertices along them.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshTextureToImage": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "base_color",
+   "metallic",
+   "roughness",
+   "occlusion",
+   "normal_map"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshTextureToImage",
+  "display_name": "Mesh Texture to Image",
+  "description": "Extracts a mesh's baked textures as individual IMAGEs: base_color, metallic, roughness, occlusion and normal_map. Channels with nothing baked come back neutral (occlusion white, normal flat).",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/texturing",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshToFile3D": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model_3d"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshToFile3D",
+  "display_name": "Create 3D File (from Mesh)",
+  "description": "Serialize a mesh to a GLB File3D object for Save / Preview 3D nodes, carrying its UVs, colors, normals, texture, normal/occlusion/emissive maps and material. Supports one item per batch only.",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "mesh to glb",
+   "mesh to file",
+   "export mesh"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyAnimateModelNode": {
+  "input": {
+   "required": {
+    "rig_task_id": [
+     "MESHY_RIGGED_TASK_ID,STRING",
+     {}
+    ]
+   },
+   "optional": {
+    "action_id": [
+     "INT",
+     {
+      "tooltip": "Visit https://docs.meshy.ai/en/api/animation-library for a list of available values.",
+      "default": 0,
+      "min": 0,
+      "max": 1264
+     }
+    ],
+    "motion_task_id": [
+     "MESHY_MOTION_TASK_ID,STRING",
+     {
+      "tooltip": "A Video to Motion clip to play instead of action_id. The rig must be biped."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "rig_task_id"
+   ],
+   "optional": [
+    "action_id",
+    "motion_task_id"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyAnimateModelNode",
+  "display_name": "Meshy: Animate Model",
+  "description": "Apply a library animation or a Video to Motion clip to a previously rigged character.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\": 0.1716}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyEditModelNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "One sentence describing a change of shape: add, remove, enlarge or reshape a part. The whole model may change. For colour or material use Texture Model.",
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Not sent to Meshy. Change it to run the edit again with the same inputs.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "optional": {
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {
+      "tooltip": "Task id of an untextured Meshy model: Text to Model, Image or Multi-Image to Model with texture off, or an earlier edit. Textured, Smart Topology and low-poly models are refused. Link either this or model_3d."
+     }
+    ],
+    "model_3d": [
+     "FILE_3D_GLB,FILE_3D",
+     {
+      "tooltip": "An untextured, watertight GLB file to edit instead of a task id; Meshy refuses textured files and files with holes. Link either this or meshy_task_id."
+     }
+    ],
+    "reference_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Up to 5 images showing what the change should look like.",
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "prefix": "image",
+       "min": 0,
+       "max": 5
+      }
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "seed"
+   ],
+   "optional": [
+    "meshy_task_id",
+    "model_3d",
+    "reference_images"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "meshy_task_id",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   "Untextured high-poly GLB. Texture Model takes it as is; it is above the rigging limit, so Rig Model refuses it."
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyEditModelNode",
+  "display_name": "Meshy: Edit Model",
+  "description": "Reshape an untextured Meshy model from a one-sentence prompt. The result is a new untextured high-poly GLB.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":1.144}"
+  },
+  "search_aliases": [
+   "meshy model edit",
+   "meshy edit"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyImageToModelNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "meshy-7 runs on meshy-7.1.",
+      "multiselect": false,
+      "options": [
+       "meshy-7.5",
+       "meshy-7.1",
+       "meshy-7",
+       "meshy-6",
+       "latest"
+      ]
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "should_remesh": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "When set to false, returns an unprocessed triangular mesh.",
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "topology": [
+           "COMBO",
+           {
+            "multiselect": false,
+            "options": [
+             "triangle",
+             "quad"
+            ]
+           }
+          ],
+          "target_polycount": [
+           "INT",
+           {
+            "default": 300000,
+            "min": 100,
+            "max": 300000,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "symmetry_mode": [
+     "COMBO",
+     {
+      "tooltip": "Not sent to Meshy.",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "on",
+       "off"
+      ]
+     }
+    ],
+    "should_texture": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Determines whether textures are generated. Setting it to false skips the texture phase and returns a mesh without textures.",
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "enable_pbr": [
+           "BOOLEAN",
+           {
+            "tooltip": "Generate PBR Maps (metallic, roughness, normal) in addition to the base color.",
+            "default": false
+           }
+          ],
+          "texture_prompt": [
+           "STRING",
+           {
+            "tooltip": "Provide a text prompt to guide the texturing process. Maximum 600 characters. Cannot be used at the same time as 'texture_image'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "texture_resolution": [
+           "COMBO",
+           {
+            "tooltip": "Base color texture resolution. Higher resolutions capture more surface detail.",
+            "multiselect": false,
+            "options": [
+             "2k",
+             "4k",
+             "8k"
+            ]
+           }
+          ]
+         },
+         "optional": {
+          "texture_image": [
+           "IMAGE",
+           {
+            "tooltip": "Only one of 'texture_image' or 'texture_prompt' may be used at the same time."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "pose_mode": [
+     "COMBO",
+     {
+      "tooltip": "Specify the pose mode for the generated model.",
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "",
+       "A-pose",
+       "T-pose"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "ultra_mode": [
+     "BOOLEAN",
+     {
+      "tooltip": "Run an extra refinement pass for higher-fidelity geometry with finer surface detail.",
+      "default": false
+     }
+    ]
+   },
+   "optional": {
+    "ultra_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Resolution of the ultra pass: 2k runs it at 2048\u00b3, 4k at 4096\u00b3 for the finest surface detail. 4k requires meshy-7.5, meshy-7.1 or latest. Used only when ultra_mode is enabled.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "image",
+    "should_remesh",
+    "symmetry_mode",
+    "should_texture",
+    "pose_mode",
+    "seed",
+    "ultra_mode"
+   ],
+   "optional": [
+    "ultra_resolution"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyImageToModelNode",
+  "display_name": "Meshy: Image to Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMBO"
+     },
+     {
+      "name": "should_texture",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "should_texture.texture_resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "ultra_mode",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $textured := widgets.should_texture = \"true\";\n                  $resolution := $textured ? $lookup(widgets, \"should_texture.texture_resolution\") : \"2k\";\n                  $credits := ($textured ? 30 : 20)\n                    + ($resolution = \"8k\" ? 5 : 0)\n                    + ((widgets.ultra_mode and widgets.model in [\"meshy-7.5\", \"meshy-7.1\", \"meshy-7\", \"latest\"]) ? 5 : 0);\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyImageToModelSmartTopologyNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "meshy-t2.5"
+      ]
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "target_polycount": [
+     "INT",
+     {
+      "tooltip": "Approximate number of triangles in the generated mesh.",
+      "default": 15000,
+      "min": 100,
+      "max": 30000,
+      "display": "number"
+     }
+    ],
+    "should_texture": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "enable_pbr": [
+           "BOOLEAN",
+           {
+            "tooltip": "Generate PBR Maps (metallic, roughness, normal) in addition to the base color.",
+            "default": false
+           }
+          ],
+          "texture_prompt": [
+           "STRING",
+           {
+            "tooltip": "Provide a text prompt to guide the texturing process. Maximum 800 characters. Cannot be used at the same time as 'texture_image'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "texture_resolution": [
+           "COMBO",
+           {
+            "multiselect": false,
+            "options": [
+             "2k",
+             "4k",
+             "8k"
+            ]
+           }
+          ]
+         },
+         "optional": {
+          "texture_image": [
+           "IMAGE",
+           {
+            "tooltip": "Only one of 'texture_image' or 'texture_prompt' may be used at the same time."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "pose_mode": [
+     "COMBO",
+     {
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "",
+       "A-pose",
+       "T-pose"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "image",
+    "target_polycount",
+    "should_texture",
+    "pose_mode",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyImageToModelSmartTopologyNode",
+  "display_name": "Meshy: Image to Model (Smart Topology)",
+  "description": "Generate a game-ready triangle mesh directly at a target face count.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "should_texture",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "should_texture.texture_resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $credits := widgets.should_texture = \"true\"\n                    ? ($lookup(widgets, \"should_texture.texture_resolution\") = \"8k\" ? 20 : 15)\n                    : 5;\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": [
+   "meshy t2.5",
+   "low poly"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyImageToReliefNode": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Dark artwork on a light background is raised. Transparency is dropped before upload, so flatten a transparent logo onto a white background first."
+     }
+    ],
+    "relief_type": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "low: shallow carving for laser engraving, CNC and plaques. high: deeper carving for 3D-printed pieces.",
+      "options": [
+       {
+        "key": "low",
+        "inputs": {
+         "required": {
+          "carving_depth_mm": [
+           "FLOAT",
+           {
+            "default": 3.0,
+            "min": 0.1,
+            "max": 60.0,
+            "step": 0.1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "high",
+        "inputs": {
+         "required": {
+          "carving_depth_mm": [
+           "FLOAT",
+           {
+            "default": 6.0,
+            "min": 0.1,
+            "max": 60.0,
+            "step": 0.1
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "size_mm": [
+     "FLOAT",
+     {
+      "tooltip": "Length of the photo's longer side on the model, measured flat before any bend.",
+      "default": 60.0,
+      "min": 20.0,
+      "max": 250.0,
+      "step": 1.0
+     }
+    ],
+    "carving_mode": [
+     "COMBO",
+     {
+      "tooltip": "emboss raises the nearer parts of the photo, engrave cuts them in.",
+      "multiselect": false,
+      "options": [
+       "emboss",
+       "engrave"
+      ]
+     }
+    ],
+    "base": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "none cuts the background away and builds no plate.",
+      "options": [
+       {
+        "key": "plate",
+        "inputs": {
+         "required": {
+          "base_thickness_mm": [
+           "FLOAT",
+           {
+            "default": 1.0,
+            "min": 0.1,
+            "max": 10.0,
+            "step": 0.1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "none",
+        "inputs": {
+         "required": {
+          "removal_threshold": [
+           "FLOAT",
+           {
+            "tooltip": "Depth below which the background is cut away, on the 0 to 1 depth map. 0.3 keeps a bust whole; 0.8 breaks it into fragments.",
+            "default": 0.01,
+            "min": 0.01,
+            "max": 1.0,
+            "step": 0.01
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "bend": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "convex bulges the front outward, concave curves it inward.",
+      "options": [
+       {
+        "key": "off",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "convex",
+        "inputs": {
+         "required": {
+          "bend_axis": [
+           "COMBO",
+           {
+            "tooltip": "xz curls the left and right edges, yz the top and bottom edges.",
+            "multiselect": false,
+            "options": [
+             "xz",
+             "yz"
+            ]
+           }
+          ],
+          "bend_angle": [
+           "FLOAT",
+           {
+            "tooltip": "Arc the bend spans in degrees; 360 closes the relief into a cylinder.",
+            "default": 60.0,
+            "min": 1.0,
+            "max": 360.0,
+            "step": 1.0
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "concave",
+        "inputs": {
+         "required": {
+          "bend_axis": [
+           "COMBO",
+           {
+            "tooltip": "xz curls the left and right edges, yz the top and bottom edges.",
+            "multiselect": false,
+            "options": [
+             "xz",
+             "yz"
+            ]
+           }
+          ],
+          "bend_angle": [
+           "FLOAT",
+           {
+            "tooltip": "Arc the bend spans in degrees; 360 closes the relief into a cylinder.",
+            "default": 60.0,
+            "min": 1.0,
+            "max": 360.0,
+            "step": 1.0
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Change it to request an output that was connected after the last run.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "mesh_resolution": [
+     "INT",
+     {
+      "tooltip": "Mesh points along the photo's longer side. At 1024 the GLB is about 50 MB and the STL about 105 MB, at 2048 about 200 MB and 420 MB; a bend doubles them.",
+      "advanced": true,
+      "default": 1024,
+      "min": 512,
+      "max": 2048,
+      "display": "number"
+     }
+    ],
+    "color_mapping": [
+     "BOOLEAN",
+     {
+      "tooltip": "Color the GLB, OBJ, FBX and USDZ files with the photo. STL and 3MF stay white.",
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "dynprompt": [
+     "DYNPROMPT"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image",
+    "relief_type",
+    "size_mm",
+    "carving_mode",
+    "base",
+    "bend",
+    "seed",
+    "mesh_resolution",
+    "color_mapping"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "dynprompt",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB",
+   "FILE_3D_STL",
+   "FILE_3D_OBJ",
+   "FILE_3D_FBX",
+   "FILE_3D_USDZ",
+   "FILE_3D",
+   "IMAGE",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "GLB",
+   "STL",
+   "OBJ",
+   "FBX",
+   "USDZ",
+   "3MF",
+   "depth_map",
+   "preview"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "Depth map with the full 16-bit range; Save Image (Advanced) writes it as a 16-bit PNG.",
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyImageToReliefNode",
+  "display_name": "Meshy: Image to Relief",
+  "description": "Turn a photo into a bas-relief model and a 16-bit depth map for 3D printing, laser engraving and CNC carving. Only the connected outputs are generated and downloaded; with no model output connected the task returns just the depth map.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":1.144}"
+  },
+  "search_aliases": [
+   "bas-relief",
+   "depth map",
+   "emboss"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyMultiImageToModelNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "meshy-7 runs on meshy-7.1.",
+      "multiselect": false,
+      "options": [
+       "meshy-7.5",
+       "meshy-7.1",
+       "meshy-7",
+       "meshy-6",
+       "latest"
+      ]
+     }
+    ],
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "prefix": "image",
+       "min": 2,
+       "max": 4
+      }
+     }
+    ],
+    "should_remesh": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "When set to false, returns an unprocessed triangular mesh.",
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "topology": [
+           "COMBO",
+           {
+            "multiselect": false,
+            "options": [
+             "triangle",
+             "quad"
+            ]
+           }
+          ],
+          "target_polycount": [
+           "INT",
+           {
+            "default": 300000,
+            "min": 100,
+            "max": 300000,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "symmetry_mode": [
+     "COMBO",
+     {
+      "tooltip": "Not sent to Meshy.",
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "auto",
+       "on",
+       "off"
+      ]
+     }
+    ],
+    "should_texture": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Determines whether textures are generated. Setting it to false skips the texture phase and returns a mesh without textures.",
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "enable_pbr": [
+           "BOOLEAN",
+           {
+            "tooltip": "Generate PBR Maps (metallic, roughness, normal) in addition to the base color.",
+            "default": false
+           }
+          ],
+          "texture_prompt": [
+           "STRING",
+           {
+            "tooltip": "Provide a text prompt to guide the texturing process. Maximum 600 characters. Cannot be used at the same time as 'texture_image'.",
+            "default": "",
+            "multiline": true
+           }
+          ],
+          "texture_resolution": [
+           "COMBO",
+           {
+            "tooltip": "Base color texture resolution. Higher resolutions capture more surface detail.",
+            "multiselect": false,
+            "options": [
+             "2k",
+             "4k",
+             "8k"
+            ]
+           }
+          ]
+         },
+         "optional": {
+          "texture_image": [
+           "IMAGE",
+           {
+            "tooltip": "Only one of 'texture_image' or 'texture_prompt' may be used at the same time."
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "pose_mode": [
+     "COMBO",
+     {
+      "tooltip": "Specify the pose mode for the generated model.",
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "",
+       "A-pose",
+       "T-pose"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "optional": {
+    "ultra_mode": [
+     "BOOLEAN",
+     {
+      "tooltip": "Run an extra refinement pass for higher-fidelity geometry with finer surface detail.",
+      "default": false
+     }
+    ],
+    "ultra_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Resolution of the ultra pass: 2k runs it at 2048\u00b3, 4k at 4096\u00b3 for the finest surface detail. 4k requires meshy-7.5 or latest. Used only when ultra_mode is enabled.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "images",
+    "should_remesh",
+    "symmetry_mode",
+    "should_texture",
+    "pose_mode",
+    "seed"
+   ],
+   "optional": [
+    "ultra_mode",
+    "ultra_resolution"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyMultiImageToModelNode",
+  "display_name": "Meshy: Multi-Image to Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMBO"
+     },
+     {
+      "name": "should_texture",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "should_texture.texture_resolution",
+      "type": "COMBO"
+     },
+     {
+      "name": "ultra_mode",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $textured := widgets.should_texture = \"true\";\n                  $resolution := $textured ? $lookup(widgets, \"should_texture.texture_resolution\") : \"2k\";\n                  $credits := ($textured ? 30 : 20)\n                    + ($resolution = \"8k\" ? 5 : 0)\n                    + ((widgets.ultra_mode and widgets.model in [\"meshy-7.5\", \"meshy-7.1\", \"meshy-7\", \"latest\"]) ? 5 : 0);\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyRefineNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "meshy-7 runs on meshy-7.1.",
+      "multiselect": false,
+      "options": [
+       "meshy-7.5",
+       "meshy-7.1",
+       "meshy-7",
+       "meshy-6",
+       "latest"
+      ]
+     }
+    ],
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {}
+    ],
+    "enable_pbr": [
+     "BOOLEAN",
+     {
+      "tooltip": "Generate PBR Maps (metallic, roughness, normal) in addition to the base color.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "texture_prompt": [
+     "STRING",
+     {
+      "tooltip": "Provide a text prompt to guide the texturing process. Maximum 600 characters. Cannot be used at the same time as 'texture_image'.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "texture_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Base color texture resolution. Higher resolutions capture more surface detail.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k",
+       "8k"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "texture_image": [
+     "IMAGE",
+     {
+      "tooltip": "Only one of 'texture_image' or 'texture_prompt' may be used at the same time."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "meshy_task_id",
+    "enable_pbr",
+    "texture_prompt",
+    "texture_resolution"
+   ],
+   "optional": [
+    "texture_image"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyRefineNode",
+  "display_name": "Meshy: Refine Draft Model",
+  "description": "Refine a previously created draft model.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "texture_resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $credits := widgets.texture_resolution = \"8k\" ? 15 : 10;\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyRigModelNode": {
+  "input": {
+   "required": {
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {}
+    ],
+    "height_meters": [
+     "FLOAT",
+     {
+      "tooltip": "The approximate height of the character model in meters. This aids in scaling and rigging accuracy.",
+      "default": 1.7,
+      "min": 0.1,
+      "max": 15.0
+     }
+    ]
+   },
+   "optional": {
+    "texture_image": [
+     "IMAGE",
+     {
+      "tooltip": "Not sent to Meshy."
+     }
+    ],
+    "animation_type": [
+     "COMBO",
+     {
+      "tooltip": "biped for a humanoid, quadruped for a four-legged animal. Rigging Check tells which one fits.",
+      "multiselect": false,
+      "options": [
+       "biped",
+       "quadruped"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "meshy_task_id",
+    "height_meters"
+   ],
+   "optional": [
+    "texture_image",
+    "animation_type"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_RIGGED_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "rig_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyRigModelNode",
+  "display_name": "Meshy: Rig Model",
+  "description": "Provides a rigged character in standard formats. Auto-rigging is currently not suitable for untextured meshes, non-humanoid assets, or humanoid assets with unclear limb and body structure.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\": 0.286}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyRiggingCheckNode": {
+  "input": {
+   "required": {
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {
+      "tooltip": "Task id of a finished Meshy model: Text, Image or Multi-Image to Model, Texture Model or Edit Model output."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "meshy_task_id"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "BOOLEAN",
+   "BOOLEAN",
+   "STRING",
+   "STRING"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "riggable",
+   "animatable",
+   "animation_type",
+   "reasons"
+  ],
+  "output_tooltips": [
+   null,
+   "Whether Animate Model can animate the model once it is rigged.",
+   "biped, quadruped or other. Set animation_type on Rig Model to quadruped when it says so.",
+   "Why the model cannot be rigged or animated, one reason per line. Empty when it can."
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyRiggingCheckNode",
+  "display_name": "Meshy: Rigging Check",
+  "description": "Ask Meshy whether a finished model can be rigged and animated, and which animation type fits, before running Rig Model.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.0572}"
+  },
+  "search_aliases": [
+   "meshy rig check",
+   "meshy riggable"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyTextToModelNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "meshy-7 runs on meshy-7.1.",
+      "multiselect": false,
+      "options": [
+       "meshy-7.5",
+       "meshy-7.1",
+       "meshy-7",
+       "meshy-6",
+       "latest"
+      ]
+     }
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "style": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "realistic"
+      ]
+     }
+    ],
+    "should_remesh": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "When set to false, returns an unprocessed triangular mesh.",
+      "options": [
+       {
+        "key": "true",
+        "inputs": {
+         "required": {
+          "topology": [
+           "COMBO",
+           {
+            "multiselect": false,
+            "options": [
+             "triangle",
+             "quad"
+            ]
+           }
+          ],
+          "target_polycount": [
+           "INT",
+           {
+            "default": 300000,
+            "min": 100,
+            "max": 300000,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "false",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "symmetry_mode": [
+     "COMBO",
+     {
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "auto",
+       "on",
+       "off"
+      ]
+     }
+    ],
+    "pose_mode": [
+     "COMBO",
+     {
+      "tooltip": "Specify the pose mode for the generated model.",
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "",
+       "A-pose",
+       "T-pose"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "ultra_mode": [
+     "BOOLEAN",
+     {
+      "tooltip": "Run an extra refinement pass for higher-fidelity geometry with finer surface detail.",
+      "default": false
+     }
+    ]
+   },
+   "optional": {
+    "ultra_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Resolution of the ultra pass: 2k runs it at 2048\u00b3, 4k at 4096\u00b3 for the finest surface detail. 4k requires meshy-7.5, meshy-7.1 or latest. Used only when ultra_mode is enabled.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "prompt",
+    "style",
+    "should_remesh",
+    "symmetry_mode",
+    "pose_mode",
+    "seed",
+    "ultra_mode"
+   ],
+   "optional": [
+    "ultra_resolution"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyTextToModelNode",
+  "display_name": "Meshy: Text to Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "model",
+      "type": "COMBO"
+     },
+     {
+      "name": "ultra_mode",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $credits := 20\n                    + ((widgets.ultra_mode and widgets.model in [\"meshy-7.5\", \"meshy-7.1\", \"meshy-7\", \"latest\"]) ? 5 : 0);\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyTextToModelSmartTopologyNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "meshy-t2.5"
+      ]
+     }
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "target_polycount": [
+     "INT",
+     {
+      "tooltip": "Approximate number of triangles in the generated mesh.",
+      "default": 15000,
+      "min": 100,
+      "max": 30000,
+      "display": "number"
+     }
+    ],
+    "pose_mode": [
+     "COMBO",
+     {
+      "advanced": true,
+      "multiselect": false,
+      "options": [
+       "",
+       "A-pose",
+       "T-pose"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "prompt",
+    "target_polycount",
+    "pose_mode",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyTextToModelSmartTopologyNode",
+  "display_name": "Meshy: Text to Model (Smart Topology)",
+  "description": "Generate a game-ready triangle mesh directly at a target face count.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.286}"
+  },
+  "search_aliases": [
+   "meshy t2.5",
+   "low poly"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyTextureMultiViewNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "meshy-7"
+      ]
+     }
+    ],
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {}
+    ],
+    "multiview_images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Reference views of the same object. The first image is the primary (front) view; the order of the remaining views does not matter.",
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "prefix": "image",
+       "min": 1,
+       "max": 4
+      }
+     }
+    ],
+    "enable_original_uv": [
+     "BOOLEAN",
+     {
+      "tooltip": "Use the original UV of the model instead of generating new UVs. When enabled, Meshy preserves existing textures from the uploaded model. If the model has no original UV, the quality of the output might not be as good.",
+      "advanced": true,
+      "default": true
+     }
+    ],
+    "pbr": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "texture_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Base color texture resolution. Higher resolutions capture more surface detail.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k",
+       "8k"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "meshy_task_id",
+    "multiview_images",
+    "enable_original_uv",
+    "pbr",
+    "texture_resolution"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyTextureMultiViewNode",
+  "display_name": "Meshy: Texture Model (Multi-View)",
+  "description": "Texture a previously created model using 1 to 4 reference views of the same object.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "texture_resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $credits := widgets.texture_resolution = \"8k\" ? 15 : 10;\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyTextureN1Node": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "meshy-n1"
+      ]
+     }
+    ],
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {}
+    ],
+    "front_view": [
+     "IMAGE",
+     {
+      "tooltip": "The view Meshy treats as the front. One image textures the front and leaves the back plain; add back and side views in extra_views for a faithful back."
+     }
+    ],
+    "enable_original_uv": [
+     "BOOLEAN",
+     {
+      "tooltip": "Use the original UV of the model instead of generating new UVs. When enabled, Meshy preserves existing textures from the uploaded model. If the model has no original UV, the quality of the output might not be as good.",
+      "advanced": true,
+      "default": true
+     }
+    ]
+   },
+   "optional": {
+    "extra_views": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "Further views of the same object, in any order. Together with front_view at most 4 images.",
+      "template": {
+       "input": {
+        "required": {
+         "view": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "prefix": "view",
+       "min": 0,
+       "max": 3
+      }
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "meshy_task_id",
+    "front_view",
+    "enable_original_uv"
+   ],
+   "optional": [
+    "extra_views"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyTextureN1Node",
+  "display_name": "Meshy: Texture Model (N1)",
+  "description": "Texture a previously created model with Meshy N1 from 1 to 4 reference views of the same object.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.572}"
+  },
+  "search_aliases": [
+   "meshy n1"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyTextureNode": {
+  "input": {
+   "required": {
+    "model": [
+     "COMBO",
+     {
+      "tooltip": "Every option textures with meshy-7.",
+      "multiselect": false,
+      "options": [
+       "meshy-7",
+       "meshy-6",
+       "latest"
+      ]
+     }
+    ],
+    "meshy_task_id": [
+     "MESHY_TASK_ID,STRING",
+     {}
+    ],
+    "enable_original_uv": [
+     "BOOLEAN",
+     {
+      "tooltip": "Use the original UV of the model instead of generating new UVs. When enabled, Meshy preserves existing textures from the uploaded model. If the model has no original UV, the quality of the output might not be as good.",
+      "advanced": true,
+      "default": true
+     }
+    ],
+    "pbr": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "text_style_prompt": [
+     "STRING",
+     {
+      "tooltip": "Describe your desired texture style of the object using text. Maximum 600 characters.Maximum 600 characters. Cannot be used at the same time as 'image_style'.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "texture_resolution": [
+     "COMBO",
+     {
+      "tooltip": "Base color texture resolution. Higher resolutions capture more surface detail.",
+      "multiselect": false,
+      "options": [
+       "2k",
+       "4k",
+       "8k"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "image_style": [
+     "IMAGE",
+     {
+      "tooltip": "A 2d image to guide the texturing process. Can not be used at the same time with 'text_style_prompt'."
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "meshy_task_id",
+    "enable_original_uv",
+    "pbr",
+    "text_style_prompt",
+    "texture_resolution"
+   ],
+   "optional": [
+    "image_style"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MESHY_TASK_ID,STRING",
+   "FILE_3D_GLB",
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "meshy_task_id",
+   "GLB",
+   "FBX"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyTextureNode",
+  "display_name": "Meshy: Texture Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "texture_resolution",
+      "type": "COMBO"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $credits := widgets.texture_resolution = \"8k\" ? 15 : 10;\n                  {\"type\":\"usd\",\"usd\": $credits * 0.0572}\n                )\n                "
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshyVideoToMotionNode": {
+  "input": {
+   "required": {
+    "video": [
+     "VIDEO",
+     {}
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "video"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESHY_MOTION_TASK_ID,STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "motion_task_id",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshyVideoToMotionNode",
+  "display_name": "Meshy: Video to Motion",
+  "description": "Turns a video of one person into a motion clip for Animate Model. Film one person with the whole body in frame, 2 to 60 seconds.",
+  "python_module": "comfy_api_nodes.nodes_meshy",
+  "category": "partner/3d/Meshy",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.286,\"format\":{\"suffix\":\"/second\"}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MoGeGeometryToFOV": {
+  "input": {
+   "required": {
+    "moge_geometry": [
+     "MOGE_GEOMETRY",
+     {}
+    ],
+    "axis": [
+     "COMBO",
+     {
+      "tooltip": "'vertical' (fov_y), 'horizontal' (fov_x), or 'diagonal'.",
+      "default": "vertical",
+      "multiselect": false,
+      "options": [
+       "vertical",
+       "horizontal",
+       "diagonal"
+      ]
+     }
+    ],
+    "unit": [
+     "COMBO",
+     {
+      "tooltip": "Output unit for the FOV.",
+      "default": "degrees",
+      "multiselect": false,
+      "options": [
+       "degrees",
+       "radians"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "moge_geometry",
+    "axis",
+    "unit"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FLOAT",
+   "FLOAT"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "fov",
+   "focal_pixels"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MoGeGeometryToFOV",
+  "display_name": "Get FoV from MoGe Geometry",
+  "description": "Derive the field of view and focal length from MoGe intrinsics.",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "moge",
+   "fov",
+   "geometry",
+   "intrinsics",
+   "field of view"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MoGeInference": {
+  "input": {
+   "required": {
+    "moge_model": [
+     "MOGE_MODEL",
+     {}
+    ],
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "resolution_level": [
+     "INT",
+     {
+      "tooltip": "0 = fastest, 9 = most detail.",
+      "default": 9,
+      "min": 0,
+      "max": 9
+     }
+    ],
+    "fov_x_degrees": [
+     "FLOAT",
+     {
+      "tooltip": "Horizontal field of view of the source camera. Sets the focal length used to unproject the depth map into 3D. 0 = auto-recover from the predicted points.",
+      "advanced": true,
+      "default": 0.0,
+      "min": 0.0,
+      "max": 170.0,
+      "step": 0.1
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "tooltip": "Images per inference call. Lower if you OOM on a long video / image set.",
+      "default": 4,
+      "min": 1,
+      "max": 64
+     }
+    ],
+    "force_projection": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": true
+     }
+    ],
+    "apply_mask": [
+     "BOOLEAN",
+     {
+      "tooltip": "Set masked-out (sky / invalid) pixels to inf in points and depth so meshing culls them. Disable to keep the raw predicted geometry everywhere; the mask is still returned separately.",
+      "advanced": true,
+      "default": true
+     }
+    ],
+    "refine_steps": [
+     "INT",
+     {
+      "tooltip": "MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disables refinement. Ignored by MoGe-1 / MoGe-2.",
+      "advanced": true,
+      "default": 3,
+      "min": 0,
+      "max": 8
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "moge_model",
+    "image",
+    "resolution_level",
+    "fov_x_degrees",
+    "batch_size",
+    "force_projection",
+    "apply_mask",
+    "refine_steps"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MOGE_GEOMETRY"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "moge_geometry"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MoGeInference",
+  "display_name": "Run MoGe Inference",
+  "description": "Run MoGe on a single image to estimate depth and geometry.",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "moge",
+   "depth",
+   "geometry",
+   "depth estimation",
+   "geometry estimation"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MoGePanoramaInference": {
+  "input": {
+   "required": {
+    "moge_model": [
+     "MOGE_MODEL",
+     {}
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Equirectangular panorama (any aspect)."
+     }
+    ],
+    "resolution_level": [
+     "INT",
+     {
+      "tooltip": "Per-view detail (0 = fastest, 9 = most detailed).",
+      "default": 9,
+      "min": 0,
+      "max": 9
+     }
+    ],
+    "split_resolution": [
+     "INT",
+     {
+      "tooltip": "Resolution of each perspective split.",
+      "default": 512,
+      "min": 256,
+      "max": 1024
+     }
+    ],
+    "merge_resolution": [
+     "INT",
+     {
+      "tooltip": "Long-side resolution of the merged equirect distance map.",
+      "default": 1920,
+      "min": 256,
+      "max": 8192
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "tooltip": "Views per inference batch (12 splits total).",
+      "default": 4,
+      "min": 1,
+      "max": 12
+     }
+    ],
+    "refine_steps": [
+     "INT",
+     {
+      "tooltip": "MoGe-3 only: sparse volumetric refinement passes over the predicted depth. More passes sharpen fine detail and edges at a roughly linear cost. 0 disables refinement. Ignored by MoGe-1 / MoGe-2.",
+      "advanced": true,
+      "default": 3,
+      "min": 0,
+      "max": 8
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "moge_model",
+    "image",
+    "resolution_level",
+    "split_resolution",
+    "merge_resolution",
+    "batch_size",
+    "refine_steps"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MOGE_GEOMETRY"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "moge_geometry"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MoGePanoramaInference",
+  "display_name": "Run MoGe Panorama Inference",
+  "description": "Run MoGe on an equirectangular panorama by splitting it into 12 perspective views, running inference on each, and merging the results into a single depth map.",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "moge",
+   "panorama",
+   "depth",
+   "geometry",
+   "depth estimation",
+   "geometry estimation"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MoGePointMapToMesh": {
+  "input": {
+   "required": {
+    "moge_geometry": [
+     "MOGE_GEOMETRY",
+     {}
+    ],
+    "batch_index": [
+     "INT",
+     {
+      "tooltip": "Which image of a batched MoGe geometry to mesh. Per-image vertex counts differ, so batches can't be stacked into a single MESH.",
+      "default": 0,
+      "min": 0,
+      "max": 4096
+     }
+    ],
+    "decimation": [
+     "INT",
+     {
+      "tooltip": "Vertex stride; 1 = full resolution.",
+      "default": 1,
+      "min": 1,
+      "max": 8
+     }
+    ],
+    "discontinuity_threshold": [
+     "FLOAT",
+     {
+      "tooltip": "Drop pixels whose 3x3 depth span exceeds this fraction. 0 = off.",
+      "default": 0.04,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "texture": [
+     "BOOLEAN",
+     {
+      "tooltip": "Carry the source image through as the baseColor texture.",
+      "default": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "moge_geometry",
+    "batch_index",
+    "decimation",
+    "discontinuity_threshold",
+    "texture"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MESH"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MoGePointMapToMesh",
+  "display_name": "Convert MoGe Point Map to Mesh",
+  "description": "Convert a MoGe point map into a 3D mesh.",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "moge",
+   "mesh",
+   "geometry",
+   "point map"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MoGeRender": {
+  "input": {
+   "required": {
+    "moge_geometry": [
+     "MOGE_GEOMETRY",
+     {}
+    ],
+    "output": [
+     "COMBO",
+     {
+      "tooltip": "DirectX vs OpenGL controls the normal-map green-channel convention. DirectX: green = -Y down (Unreal). OpenGL: green = +Y up (Blender, Substance, Unity, glTF).",
+      "default": "depth",
+      "multiselect": false,
+      "options": [
+       "depth",
+       "depth_colored",
+       "normal_opengl",
+       "normal_directx",
+       "mask"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "moge_geometry",
+    "output"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "IMAGE"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MoGeRender",
+  "display_name": "Render MoGe Geometry",
+  "description": "Render a depth map or normal map from geometry data",
+  "python_module": "comfy_extras.nodes_moge",
+  "category": "image/geometry estimation",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "moge",
+   "render",
+   "geometry",
+   "depth",
+   "normal"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PaintMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "voxel_colors": [
+     "VOXEL",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "voxel_colors"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "PaintMesh",
+  "display_name": "Paint Mesh",
+  "description": "Paints each mesh vertex with its nearest voxel color from the input voxel field.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Pixal3DConditioning": {
+  "input": {
+   "required": {
+    "clip_vision_model": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-L/16 ClipVision."
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Preprocessed image from ImageCropToMask (pad_factor=1.1 for Pixal3D)."
+     }
+    ],
+    "camera_angle_x": [
+     "FLOAT",
+     {
+      "display_name": "fov",
+      "tooltip": "Horizontal FOV in degrees. Wire a MoGeGeometryToFOV (axis='horizontal', unit='degrees') for a per-image FoV (matches upstream default).",
+      "default": 49.13,
+      "min": 1.0,
+      "max": 170.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_model",
+    "image",
+    "camera_angle_x"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Pixal3DConditioning",
+  "display_name": "Pixal3D Conditioning",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Pixal3DMultiViewConditioning": {
+  "input": {
+   "required": {
+    "clip_vision_model": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-L/16 ClipVision with bundled NAF weights."
+     }
+    ],
+    "fov": [
+     "FLOAT",
+     {
+      "tooltip": "Horizontal FOV in degrees of the views as framed: 20 for rig renders and most multi-view generators, or MoGeGeometryToFOV on one of the views for photos.",
+      "default": 20.0,
+      "min": 1.0,
+      "max": 170.0,
+      "step": 0.01,
+      "round": false
+     }
+    ]
+   },
+   "optional": {
+    "front": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's front side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "left": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's left side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "back": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's back side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "right": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's right side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_model",
+    "fov"
+   ],
+   "optional": [
+    "front",
+    "left",
+    "back",
+    "right"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Pixal3DMultiViewConditioning",
+  "display_name": "Pixal3D Multi-View Conditioning",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RecraftRemoveBackgroundNode": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RecraftRemoveBackgroundNode",
+  "display_name": "Recraft Remove Background",
+  "description": "Remove background from image, and return processed image and mask.",
+  "python_module": "comfy_api_nodes.nodes_recraft",
+  "category": "partner/image/Recraft",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.0143}"
+  },
+  "search_aliases": null,
+  "essentials_category": "Image Tools",
+  "has_intermediate_output": false
+ },
+ "RemeshMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "resolution": [
+     "INT",
+     {
+      "tooltip": "Voxel grid resolution (output density). 256 ~ 100k faces, 512 ~ 1M. For an exact face count, follow with Decimate Mesh.",
+      "default": 512,
+      "min": 32,
+      "max": 2048
+     }
+    ],
+    "sign_mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "display_name": "sign_mode",
+      "tooltip": "udf: robust to messy/non-manifold input. sdf: clean single surface with QEF (Quadratic Error Function) sharp-feature recovery, but needs consistent winding. solid: one watertight solid from messy input: a global inside/outside graph cut (CelloCut) removes double shells and closes small holes. Slower.",
+      "options": [
+       {
+        "key": "udf",
+        "inputs": {
+         "required": {
+          "qef": [
+           "BOOLEAN",
+           {
+            "tooltip": "QEF (Quadratic Error Function) vertex placement: sharp edges on hard-surface input, jagged creases on organic input.",
+            "advanced": true,
+            "default": false
+           }
+          ],
+          "drop_inverted_components": [
+           "BOOLEAN",
+           {
+            "tooltip": "Drop inward-normal (negative-volume) closed components \u2014 the UDF inner shell.",
+            "advanced": true,
+            "default": false
+           }
+          ],
+          "drop_enclosed_components": [
+           "BOOLEAN",
+           {
+            "tooltip": "Drop components inside the largest's bbox that fail a point-in-mesh raycast. Disable for legitimate nested parts.",
+            "advanced": true,
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "sdf",
+        "inputs": {
+         "required": {
+          "qef": [
+           "BOOLEAN",
+           {
+            "tooltip": "QEF (Quadratic Error Function) dual-vertex placement (recovers sharp features) vs edge-crossing centroid.",
+            "default": true
+           }
+          ],
+          "manifold": [
+           "BOOLEAN",
+           {
+            "tooltip": "Manifold Dual Contouring: 1-4 dual verts/voxel for multi-sheet cases. Slower.",
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "solid",
+        "inputs": {
+         "required": {
+          "fill": [
+           "FLOAT",
+           {
+            "tooltip": "Cost of closing an opening relative to following the surface. Lower closes larger openings (0 puts a lid on a cup); higher only closes small holes and cracks.",
+            "default": 20.0,
+            "min": 0.0,
+            "max": 1000.0,
+            "step": 1.0
+           }
+          ],
+          "qef": [
+           "BOOLEAN",
+           {
+            "tooltip": "QEF (Quadratic Error Function) vertex placement: sharp edges on hard-surface input, jagged creases on organic input.",
+            "advanced": true,
+            "default": false
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "band": [
+     "FLOAT",
+     {
+      "tooltip": "Narrow-band width in voxel units. In udf mode also offsets the surface; in solid mode it is the closing radius: creases are filleted and gaps bridged at this size, the surface sits half a voxel out.",
+      "advanced": true,
+      "default": 1.0,
+      "min": 0.5,
+      "max": 4.0,
+      "step": 0.1
+     }
+    ],
+    "project_back": [
+     "FLOAT",
+     {
+      "tooltip": "Linearly interpolate vertices toward the original surface (0 = pure DC, 1 = snapped).",
+      "advanced": true,
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+     }
+    ],
+    "fix_poles": [
+     "BOOLEAN",
+     {
+      "tooltip": "Collapse valence-3 vertex pairs (DC T-junction artifact).",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "smooth_iters": [
+     "INT",
+     {
+      "tooltip": "Taubin smoothing iterations (0 = off). 2-3 cleans DC staircase-like artifacts; higher over-smooth QEF edges.",
+      "default": 0,
+      "min": 0,
+      "max": 20
+     }
+    ],
+    "drop_small_components": [
+     "FLOAT",
+     {
+      "tooltip": "Drop components below this fraction of the largest's face count. 0 disables.",
+      "advanced": true,
+      "default": 0.01,
+      "min": 0.0,
+      "max": 0.5,
+      "step": 0.005
+     }
+    ],
+    "precluster_max_verts": [
+     "INT",
+     {
+      "tooltip": "Cap input vertex count before the field queries, inputs above this are cluster-decimated to it first. Prevents OOM on huge meshes.",
+      "advanced": true,
+      "default": 20000000,
+      "min": 0,
+      "max": 100000000
+     }
+    ]
+   },
+   "hidden": {
+    "unique_id": [
+     "UNIQUE_ID"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "resolution",
+    "sign_mode",
+    "band",
+    "project_back",
+    "fix_poles",
+    "smooth_iters",
+    "drop_small_components",
+    "precluster_max_verts"
+   ],
+   "hidden": [
+    "unique_id"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RemeshMesh",
+  "display_name": "Remesh Mesh (Narrow-Band DC)",
+  "description": "Re-extracts a uniformly tessellated mesh via a narrow-band distance field + Dual Contouring, on the active compute device. Normalizes messy / non-manifold / self-intersecting topology; run before Decimate Mesh to hit an exact face count. Output stays welded. Meshes reaching past 0.51 or spanning under 0.5 are fitted to the [-0.5,0.5] cube first and mapped back.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RemoveBackground": {
+  "input": {
+   "required": {
+    "bg_removal_model": [
+     "BACKGROUND_REMOVAL",
+     {
+      "tooltip": "Background removal model used to generate the mask"
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Input image to remove the background from"
+     }
+    ]
+   },
+   "optional": {
+    "resolution": [
+     "INT",
+     {
+      "tooltip": "Square size the image is resized to before inference. Use the size the model was trained at, e.g. 1024 for BiRefNet and 2048 for BiRefNet_HR.",
+      "advanced": true,
+      "default": 1024,
+      "min": 256,
+      "max": 4096,
+      "step": 32
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "bg_removal_model",
+    "image"
+   ],
+   "optional": [
+    "resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MASK"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mask"
+  ],
+  "output_tooltips": [
+   "Generated foreground mask"
+  ],
+  "output_matchtypes": null,
+  "name": "RemoveBackground",
+  "display_name": "Remove Background",
+  "description": "Generates a foreground mask to remove the background from an image using a background removal model.",
+  "python_module": "comfy_extras.nodes_bg_removal",
+  "category": "image/background removal",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RenderMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "mode": [
+     "COMBO",
+     {
+      "tooltip": "What to render. auto: texture if present, else vertex colours, else shaded clay. normal: view-space normals. world normal: world-space normals turned with the first camera's yaw, as if the mesh turned instead of the camera.",
+      "multiselect": false,
+      "options": [
+       "auto",
+       "texture",
+       "vertex colors",
+       "solid",
+       "normal",
+       "world normal",
+       "depth"
+      ]
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "step": 8
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "step": 8
+     }
+    ],
+    "background": [
+     "COLOR",
+     {
+      "default": "#000000",
+      "socketless": true
+     }
+    ]
+   },
+   "optional": {
+    "model_3d_info": [
+     "LOAD3D_MODEL_INFO",
+     {
+      "tooltip": "Model transform from the same Load3D / Preview3D viewer. Connect it with camera_info to match the viewer framing."
+     }
+    ],
+    "camera_info": [
+     "LOAD3D_CAMERA",
+     {
+      "tooltip": "One camera, or a list from Create Camera Orbit / Batch Cameras. None: an auto-framed front view."
+     }
+    ],
+    "texture": [
+     "IMAGE",
+     {
+      "tooltip": "Shown instead of the mesh's own texture, e.g. a Bake Texture From Views output without Apply Texture to Mesh."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "mode",
+    "width",
+    "height",
+    "background"
+   ],
+   "optional": [
+    "model_3d_info",
+    "camera_info",
+    "texture"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "image",
+   "mask"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RenderMesh",
+  "display_name": "Render Mesh",
+  "description": "Renders a mesh, one image per camera. Cameras come from a Load3D / Preview3D viewer (with its model transform), Create Camera Info or Create Camera Orbit; without one, an auto-framed front view.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "mesh to image",
+   "render mesh",
+   "preview textured mesh",
+   "multiview render"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RotateMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "options": [
+       {
+        "key": "euler_xyz",
+        "inputs": {
+         "required": {
+          "angle_x": [
+           "FLOAT",
+           {
+            "tooltip": "Rotation around the X axis in degrees.",
+            "default": 0.0,
+            "min": -360.0,
+            "max": 360.0,
+            "step": 0.1
+           }
+          ],
+          "angle_y": [
+           "FLOAT",
+           {
+            "tooltip": "Rotation around the Y axis in degrees.",
+            "default": 0.0,
+            "min": -360.0,
+            "max": 360.0,
+            "step": 0.1
+           }
+          ],
+          "angle_z": [
+           "FLOAT",
+           {
+            "tooltip": "Rotation around the Z axis in degrees.",
+            "default": 0.0,
+            "min": -360.0,
+            "max": 360.0,
+            "step": 0.1
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "quaternion",
+        "inputs": {
+         "required": {
+          "qw": [
+           "FLOAT",
+           {
+            "default": 1.0,
+            "min": -1.0,
+            "max": 1.0,
+            "step": 0.001
+           }
+          ],
+          "qx": [
+           "FLOAT",
+           {
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "step": 0.001
+           }
+          ],
+          "qy": [
+           "FLOAT",
+           {
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "step": 0.001
+           }
+          ],
+          "qz": [
+           "FLOAT",
+           {
+            "default": 0.0,
+            "min": -1.0,
+            "max": 1.0,
+            "step": 0.001
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "mode"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RotateMesh",
+  "display_name": "Rotate Mesh",
+  "description": "Rotate a mesh. Euler XYZ applies X then Y then Z about the world axes (degrees). Quaternion is (w, x, y, z), auto-normalized.",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d/mesh",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SplatToMesh": {
+  "input": {
+   "required": {
+    "splat": [
+     "SPLAT",
+     {}
+    ],
+    "resolution": [
+     "INT",
+     {
+      "tooltip": "Density-grid resolution along the longest axis. Higher = finer surface, more VRAM/time (grows with resolution^3).",
+      "default": 512,
+      "min": 64,
+      "max": 768,
+      "step": 16
+     }
+    ],
+    "kernel": [
+     "INT",
+     {
+      "tooltip": "Max splat half-width in voxels. Each gaussian is rasterized over a window sized to its own 3-sigma, capped here - small surfels stay cheap, large ones aren't truncated. Raise if sparse splats leave gaps.",
+      "default": 5,
+      "min": 1,
+      "max": 8
+     }
+    ],
+    "smooth": [
+     "INT",
+     {
+      "tooltip": "Taubin mesh-smoothing iterations. Smooths the surface without shrinking it (volume-preserving), unlike blurring the density. 0 = raw surface.",
+      "advanced": true,
+      "default": 3,
+      "min": 0,
+      "max": 60
+     }
+    ],
+    "level": [
+     "FLOAT",
+     {
+      "tooltip": "Iso-surface level. Auto-picked by Otsu; this biases it (1.0 = auto, lower = fatter/more-connected surface, higher = thinner/tighter).",
+      "default": 0.4,
+      "min": 0.0,
+      "max": 2.0,
+      "step": 0.01
+     }
+    ],
+    "min_component": [
+     "INT",
+     {
+      "tooltip": "Drop connected components smaller than this many vertices (0 = keep all). Removes detached floater blobs and the inner shell of the double wall.",
+      "advanced": true,
+      "default": 500,
+      "min": 0,
+      "max": 100000,
+      "step": 50
+     }
+    ],
+    "min_opacity": [
+     "FLOAT",
+     {
+      "tooltip": "Ignore gaussians fainter than this before meshing.",
+      "advanced": true,
+      "default": 0.02,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ],
+    "color_sharpen": [
+     "FLOAT",
+     {
+      "tooltip": "Crisp up the vertex texture: 1.0 = physically-correct blend; higher biases each voxel's colour toward its dominant gaussian instead of averaging neighbours (de-smears the texture). Colour only - geometry is unchanged.",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 8.0,
+      "step": 0.5
+     }
+    ]
+   },
+   "optional": {
+    "solid": [
+     "BOOLEAN",
+     {
+      "tooltip": "Fill the inside from the gaussians' orientation, for a single closed surface. Off: the raw density contour, which keeps a hidden inner wall behind the surface.",
+      "default": true
+     }
+    ],
+    "fill": [
+     "FLOAT",
+     {
+      "tooltip": "Solid only. Cost of closing an opening relative to following the surface. Lower closes larger openings: around 3 seals hollow objects, but also puts lids on cups and collars.",
+      "advanced": true,
+      "default": 20.0,
+      "min": 0.0,
+      "max": 1000.0,
+      "step": 1.0
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "splat",
+    "resolution",
+    "kernel",
+    "smooth",
+    "level",
+    "min_component",
+    "min_opacity",
+    "color_sharpen"
+   ],
+   "optional": [
+    "solid",
+    "fill"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SplatToMesh",
+  "display_name": "Extract Mesh from Splat",
+  "description": "Extract a coloured mesh from a gaussian splat.",
+  "python_module": "comfy_extras.nodes_gaussian_splat",
+  "category": "3d/splat",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "splat to mesh",
+   "gaussian surface nets",
+   "splat surface",
+   "mesh splat"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Trellis2Conditioning": {
+  "input": {
+   "required": {
+    "clip_vision_model": [
+     "CLIP_VISION",
+     {}
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Preprocessed image from ImageCropToMask (pad_factor=1.0 for TRELLIS.2)."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_model",
+    "image"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Trellis2Conditioning",
+  "display_name": "Trellis2 Conditioning",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Trellis2ShapeStage": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "voxel": [
+     "VOXEL",
+     {
+      "tooltip": "Dense structure voxel from VaeDecodeStructureTrellis2."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "negative",
+    "voxel"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Trellis2ShapeStage",
+  "display_name": "Trellis2 Shape Stage",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Trellis2TextureStage": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "shape_latent": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "negative",
+    "shape_latent"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Trellis2TextureStage",
+  "display_name": "Trellis2 Texture Stage",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Trellis2UpsampleStage": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {}
+    ],
+    "negative": [
+     "CONDITIONING",
+     {}
+    ],
+    "shape_latent": [
+     "LATENT",
+     {
+      "tooltip": "The 512-resolution shape latent output from the first shape-stage KSampler."
+     }
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "target_resolution": [
+     "INT",
+     {
+      "tooltip": "Voxel resolution of the upsampled shape. Higher = more detail, more VRAM.",
+      "default": 1024,
+      "min": 1024,
+      "max": 2048,
+      "step": 128
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "negative",
+    "shape_latent",
+    "vae",
+    "target_resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Trellis2UpsampleStage",
+  "display_name": "Trellis2 Upsample Stage",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "TripoMeshCompleteNode": {
+  "input": {
+   "required": {
+    "segment_task_id": [
+     "SEGMENT_TASK_ID",
+     {}
+    ]
+   },
+   "optional": {
+    "part_names": [
+     "STRING",
+     {
+      "tooltip": "Comma-separated part names to complete. Empty completes every part.",
+      "default": "",
+      "multiline": false
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "segment_task_id"
+   ],
+   "optional": [
+    "part_names"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "MODEL_TASK_ID",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_file",
+   "model task_id",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "TripoMeshCompleteNode",
+  "display_name": "Tripo: Complete Mesh Parts",
+  "description": "Completes the parts of a segmented model and repairs missing regions.",
+  "python_module": "comfy_api_nodes.nodes_tripo",
+  "category": "partner/3d/Tripo",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.715, \"format\": {\"approximate\": true}}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "UnwrapMesh": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ],
+    "segmenter": [
+     "COMBO",
+     {
+      "tooltip": "pec: fast parallel-edge-collapse charting on GPU. adaptive: CPU, slower.",
+      "default": "pec",
+      "multiselect": false,
+      "options": [
+       "pec",
+       "adaptive"
+      ]
+     }
+    ],
+    "resolution": [
+     "INT",
+     {
+      "tooltip": "Target atlas resolution for texel-density auto-scale (0 = fit-to-content).",
+      "default": 1024,
+      "min": 0,
+      "max": 8192,
+      "step": 256
+     }
+    ],
+    "padding": [
+     "INT",
+     {
+      "tooltip": "Texel padding between charts.",
+      "default": 1,
+      "min": 0,
+      "max": 16
+     }
+    ],
+    "weld_distance": [
+     "FLOAT",
+     {
+      "tooltip": "Coincident-vert merge radius as a fraction of mesh extent (0 = auto). Raise to ~0.001 if you get per-triangle charts (unwelded input).",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.0001
+     }
+    ]
+   },
+   "hidden": {
+    "unique_id": [
+     "UNIQUE_ID"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "segmenter",
+    "resolution",
+    "padding",
+    "weld_distance"
+   ],
+   "hidden": [
+    "unique_id"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "UnwrapMesh",
+  "display_name": "Unwrap Mesh UVs",
+  "description": "Generates a UV atlas: segments the surface into charts, parameterizes each, packs into a [0,1] atlas. Vertices on chart seams are duplicated (one copy per chart, same position, own UV), so the output mesh has more vertices than the input. Run after Remesh/Decimate, before texture baking.",
+  "python_module": "comfy_extras.nodes_mesh_postprocess",
+  "category": "3d/texturing",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VaeDecodeShapeTrellis": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH",
+   "SHAPE_SUBDIVIDES"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "mesh",
+   "shape_subdivides"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VaeDecodeShapeTrellis",
+  "display_name": "Trellis2 VAE Decode Shape",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/latent/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VaeDecodeStructureTrellis2": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "default": "32",
+      "multiselect": false,
+      "options": [
+       "32",
+       "64"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae",
+    "resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VOXEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "voxel"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VaeDecodeStructureTrellis2",
+  "display_name": "Trellis2 VAE Decode Structure",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/latent/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VaeDecodeTextureTrellis": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "shape_subdivides": [
+     "SHAPE_SUBDIVIDES",
+     {
+      "tooltip": "Shape information used to guide higher-detail reconstruction during decoding. Helps preserve structure consistency at higher resolutions."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae",
+    "shape_subdivides"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VOXEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "voxel_colors"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VaeDecodeTextureTrellis",
+  "display_name": "Trellis2 VAE Decode Texture",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/latent/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VoxelToMesh": {
+  "input": {
+   "required": {
+    "voxel": [
+     "VOXEL",
+     {}
+    ],
+    "algorithm": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "surface net",
+       "basic"
+      ]
+     }
+    ],
+    "threshold": [
+     "FLOAT",
+     {
+      "default": 0.6,
+      "min": -1.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "voxel",
+    "algorithm",
+    "threshold"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MESH"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VoxelToMesh",
+  "display_name": "Voxel to Mesh",
+  "description": "Converts a voxel grid to a mesh.",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VoxelToMeshBasic": {
+  "input": {
+   "required": {
+    "voxel": [
+     "VOXEL",
+     {}
+    ],
+    "threshold": [
+     "FLOAT",
+     {
+      "default": 0.6,
+      "min": -1.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "voxel",
+    "threshold"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MESH"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VoxelToMeshBasic",
+  "display_name": "Voxel to Mesh (Basic) (DEPRECATED)",
+  "description": "Converts a voxel grid to a mesh.",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": true,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ }
+}

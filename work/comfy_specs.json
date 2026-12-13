@@ -1,0 +1,4939 @@
+{
+ "Save3DAdvanced": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+     {
+      "tooltip": "3D model file from an upstream 3D node."
+     }
+    ],
+    "filename_prefix": [
+     "STRING",
+     {
+      "default": "3d/ComfyUI",
+      "multiline": false
+     }
+    ],
+    "viewport_state": [
+     "LOAD_3D",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "Render width of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "Render height of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ]
+   },
+   "optional": {
+    "model_3d_info": [
+     "LOAD3D_MODEL_INFO",
+     {
+      "tooltip": "Placement of each model in the scene: position, rotation, and scale (Y-up world space).",
+      "advanced": true
+     }
+    ],
+    "camera_info": [
+     "LOAD3D_CAMERA",
+     {
+      "tooltip": "Viewport camera information: position, look-at target, zoom, and type.",
+      "advanced": true
+     }
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d",
+    "filename_prefix",
+    "viewport_state",
+    "width",
+    "height"
+   ],
+   "optional": [
+    "model_3d_info",
+    "camera_info"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D",
+   "LOAD3D_MODEL_INFO",
+   "LOAD3D_CAMERA",
+   "INT",
+   "INT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_3d",
+   "model_3d_info",
+   "camera_info",
+   "width",
+   "height"
+  ],
+  "output_tooltips": [
+   "3D model file (glb/obj/stl/etc.) from an upstream 3D node.",
+   "Placement of each model in the scene: position, rotation, and scale (Y-up world space).",
+   "Viewport camera information: position, look-at target, zoom, and type.",
+   "Render width of the viewport in pixels.",
+   "Render height of the viewport in pixels."
+  ],
+  "output_matchtypes": null,
+  "name": "Save3DAdvanced",
+  "display_name": "Save 3D (Advanced)",
+  "description": "",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "save 3d",
+   "export 3d model",
+   "save mesh advanced"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "ImageCropToMask": {
+  "input": {
+   "required": {
+    "images": [
+     "IMAGE",
+     {}
+    ],
+    "masks": [
+     "MASK",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "Output width in pixels.",
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "step": 8
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "Output height in pixels.",
+      "default": 1024,
+      "min": 64,
+      "max": 4096,
+      "step": 8
+     }
+    ],
+    "pad_factor": [
+     "FLOAT",
+     {
+      "tooltip": "Extra margin around the mask bounding box as a multiplier.",
+      "default": 1.0,
+      "min": 1.0,
+      "max": 2.0,
+      "step": 0.01
+     }
+    ],
+    "grow_mask": [
+     "INT",
+     {
+      "tooltip": "Grow or shrink the mask by this many pixels before cropping.",
+      "default": 0,
+      "min": -32,
+      "max": 32,
+      "step": 1
+     }
+    ],
+    "background": [
+     "COLOR",
+     {
+      "tooltip": "Background color behind the masked subject.",
+      "default": "#000000",
+      "socketless": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "images",
+    "masks",
+    "width",
+    "height",
+    "pad_factor",
+    "grow_mask",
+    "background"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "images"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "ImageCropToMask",
+  "display_name": "Crop Image to Mask",
+  "description": "",
+  "python_module": "comfy_extras.nodes_images",
+  "category": "image/transform",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "crop to mask",
+   "mask crop",
+   "crop mask",
+   "mask crop resize",
+   "crop mask resize",
+   "trellis2",
+   "pixal3d"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "CFGOverride": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL",
+     {}
+    ],
+    "cfg": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "round": 0.01
+     }
+    ],
+    "start_percent": [
+     "FLOAT",
+     {
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ],
+    "end_percent": [
+     "FLOAT",
+     {
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.001
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "cfg",
+    "start_percent",
+    "end_percent"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "CFGOverride",
+  "display_name": "CFG Override",
+  "description": "Override cfg to a fixed value over a [start, end] percent (sigma) range. With multiple overrides, the one nearest the sampler wins on overlap.",
+  "python_module": "comfy_extras.nodes_custom_sampler",
+  "category": "model/sampling/guiders",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RescaleCFG": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL"
+    ],
+    "multiplier": [
+     "FLOAT",
+     {
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "multiplier"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "name": "RescaleCFG",
+  "display_name": "RescaleCFG",
+  "description": "",
+  "python_module": "comfy_extras.nodes_model_advanced",
+  "category": "model/patch",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "ModelSamplingSD3": {
+  "input": {
+   "required": {
+    "model": [
+     "MODEL"
+    ],
+    "shift": [
+     "FLOAT",
+     {
+      "default": 3.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model",
+    "shift"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "name": "ModelSamplingSD3",
+  "display_name": "ModelSamplingSD3",
+  "description": "",
+  "python_module": "comfy_extras.nodes_model_advanced",
+  "category": "model/patch/stable diffusion",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "CLIPVisionLoader": {
+  "input": {
+   "required": {
+    "clip_name": [
+     [
+      "dino_v3_L_naf_fp32.safetensors",
+      "dino_v3_vit_h_bf16.safetensors"
+     ]
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CLIP_VISION"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "CLIP_VISION"
+  ],
+  "name": "CLIPVisionLoader",
+  "display_name": "Load CLIP Vision",
+  "description": "",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "UNETLoader": {
+  "input": {
+   "required": {
+    "unet_name": [
+     [
+      "direct3d_v3_1024_int8_convrot.safetensors",
+      "direct3d_v3_512_int8_convrot.safetensors",
+      "trellis_2_int8_convrot.safetensors"
+     ]
+    ],
+    "weight_dtype": [
+     [
+      "default",
+      "fp8_e4m3fn",
+      "fp8_e4m3fn_fast",
+      "fp8_e5m2"
+     ],
+     {
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "unet_name",
+    "weight_dtype"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "MODEL"
+  ],
+  "name": "UNETLoader",
+  "display_name": "Load Diffusion Model",
+  "description": "",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "VAELoader": {
+  "input": {
+   "required": {
+    "vae_name": [
+     [
+      "trellis_2_shape_vae_bf16.safetensors",
+      "pixel_space"
+     ]
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "vae_name"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VAE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VAE"
+  ],
+  "name": "VAELoader",
+  "display_name": "Load VAE",
+  "description": "",
+  "python_module": "nodes",
+  "category": "model/loaders",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": []
+ },
+ "LoadImage": {
+  "input": {
+   "required": {
+    "image": [
+     [
+      "example.png"
+     ],
+     {
+      "image_upload": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "MASK"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "IMAGE",
+   "MASK"
+  ],
+  "name": "LoadImage",
+  "display_name": "Load Image",
+  "description": "",
+  "python_module": "nodes",
+  "category": "image",
+  "output_node": false,
+  "has_intermediate_output": false,
+  "search_aliases": [
+   "load image",
+   "open image",
+   "import image",
+   "image input",
+   "upload image",
+   "read image",
+   "image loader"
+  ],
+  "essentials_category": "Basics"
+ },
+ "MaskPreview": {
+  "input": {
+   "required": {
+    "mask": [
+     "MASK",
+     {}
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mask"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MASK"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mask"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MaskPreview",
+  "display_name": "Preview Mask",
+  "description": "Preview the masks without saving them to the ComfyUI output directory.",
+  "python_module": "comfy_extras.nodes_mask",
+  "category": "image/mask",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "preview",
+   "preview mask",
+   "show mask",
+   "view mask",
+   "inspect mask",
+   "debug mask"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "PreviewImage": {
+  "input": {
+   "required": {
+    "images": [
+     "IMAGE"
+    ]
+   },
+   "hidden": {
+    "prompt": "PROMPT",
+    "extra_pnginfo": "EXTRA_PNGINFO"
+   }
+  },
+  "input_order": {
+   "required": [
+    "images"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "images"
+  ],
+  "name": "PreviewImage",
+  "display_name": "Preview Image",
+  "description": "Preview the images without saving them to the ComfyUI output directory.",
+  "python_module": "nodes",
+  "category": "image",
+  "output_node": true,
+  "has_intermediate_output": false,
+  "search_aliases": [
+   "preview",
+   "preview image",
+   "show image",
+   "view image",
+   "display image",
+   "image viewer"
+  ],
+  "essentials_category": "Basics"
+ },
+ "SV3D_Conditioning": {
+  "input": {
+   "required": {
+    "clip_vision": [
+     "CLIP_VISION",
+     {}
+    ],
+    "init_image": [
+     "IMAGE",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 576,
+      "min": 16,
+      "max": 16384,
+      "step": 8
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 576,
+      "min": 16,
+      "max": 16384,
+      "step": 8
+     }
+    ],
+    "video_frames": [
+     "INT",
+     {
+      "default": 21,
+      "min": 1,
+      "max": 4096
+     }
+    ],
+    "elevation": [
+     "FLOAT",
+     {
+      "default": 0.0,
+      "min": -90.0,
+      "max": 90.0,
+      "step": 0.1,
+      "round": false
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision",
+    "init_image",
+    "vae",
+    "width",
+    "height",
+    "video_frames",
+    "elevation"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "latent"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SV3D_Conditioning",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_stable3d",
+  "category": "model/conditioning/stable video 3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Load3D": {
+  "input": {
+   "required": {
+    "model_file": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "none"
+      ],
+      "file_upload": true
+     }
+    ],
+    "image": [
+     "LOAD_3D",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_file",
+    "image",
+    "width",
+    "height"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE",
+   "MASK",
+   "STRING",
+   "IMAGE",
+   "LOAD3D_CAMERA",
+   "VIDEO",
+   "FILE_3D",
+   "LOAD3D_MODEL_INFO"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "image",
+   "mask",
+   "mesh_path",
+   "normal",
+   "camera_info",
+   "recording_video",
+   "model_3d",
+   "model_3d_info"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Load3D",
+  "display_name": "Load 3D & Animation",
+  "description": "",
+  "python_module": "comfy_extras.nodes_load_3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": "Basics",
+  "has_intermediate_output": false
+ },
+ "Load3DAdvanced": {
+  "input": {
+   "required": {
+    "model_file": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "none"
+      ],
+      "file_upload": true
+     }
+    ],
+    "viewport_state": [
+     "LOAD_3D",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "Render width of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "Render height of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_file",
+    "viewport_state",
+    "width",
+    "height"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D",
+   "LOAD3D_MODEL_INFO",
+   "LOAD3D_CAMERA",
+   "INT",
+   "INT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_3d",
+   "model_3d_info",
+   "camera_info",
+   "width",
+   "height"
+  ],
+  "output_tooltips": [
+   "Loaded 3D model file (glb/obj/stl/etc.).",
+   "Placement of each model in the scene: position, rotation, and scale (Y-up world space).",
+   "Viewport camera information: position, look-at target, zoom, and type.",
+   "Render width of the viewport in pixels.",
+   "Render height of the viewport in pixels."
+  ],
+  "output_matchtypes": null,
+  "name": "Load3DAdvanced",
+  "display_name": "Load 3D (Advanced)",
+  "description": "",
+  "python_module": "comfy_extras.nodes_load_3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "load mesh",
+   "load gltf",
+   "load glb",
+   "load obj",
+   "load fbx",
+   "load stl"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Preview3D": {
+  "input": {
+   "required": {
+    "model_file": [
+     "STRING,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+     {
+      "default": "",
+      "widgetType": "STRING",
+      "multiline": false,
+      "tooltip": "3D model file or path string"
+     }
+    ]
+   },
+   "optional": {
+    "camera_info": [
+     "LOAD3D_CAMERA",
+     {
+      "advanced": true
+     }
+    ],
+    "bg_image": [
+     "IMAGE",
+     {
+      "advanced": true
+     }
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_file"
+   ],
+   "optional": [
+    "camera_info",
+    "bg_image"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [],
+  "output_is_list": [],
+  "output_name": [],
+  "output_tooltips": [],
+  "output_matchtypes": null,
+  "name": "Preview3D",
+  "display_name": "Preview 3D & Animation (DEPRECATED)",
+  "description": "Preview a 3D model file without saving it to the ComfyUI output directory.",
+  "python_module": "comfy_extras.nodes_load_3d",
+  "category": "3d",
+  "output_node": true,
+  "deprecated": true,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Preview3DAdvanced": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+     {
+      "tooltip": "3D model file from an upstream 3D node."
+     }
+    ],
+    "viewport_state": [
+     "LOAD_3D",
+     {}
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "Render width of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "Render height of the viewport in pixels.",
+      "default": 1024,
+      "min": 1,
+      "max": 4096,
+      "step": 1
+     }
+    ]
+   },
+   "optional": {
+    "model_3d_info": [
+     "LOAD3D_MODEL_INFO",
+     {
+      "advanced": true
+     }
+    ],
+    "camera_info": [
+     "LOAD3D_CAMERA",
+     {
+      "tooltip": "Viewport camera information: position, look-at target, zoom, and type.",
+      "advanced": true
+     }
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d",
+    "viewport_state",
+    "width",
+    "height"
+   ],
+   "optional": [
+    "model_3d_info",
+    "camera_info"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D",
+   "LOAD3D_MODEL_INFO",
+   "LOAD3D_CAMERA",
+   "INT",
+   "INT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "model_3d",
+   "model_3d_info",
+   "camera_info",
+   "width",
+   "height"
+  ],
+  "output_tooltips": [
+   "3D model file (glb/obj/stl/etc.) from an upstream 3D node.",
+   "Placement of each model in the scene: position, rotation, and scale (Y-up world space).",
+   "Viewport camera information: position, look-at target, zoom, and type.",
+   "Render width of the viewport in pixels.",
+   "Render height of the viewport in pixels."
+  ],
+  "output_matchtypes": null,
+  "name": "Preview3DAdvanced",
+  "display_name": "Preview 3D (Advanced)",
+  "description": "Preview a 3D model file without saving it to the ComfyUI output directory.",
+  "python_module": "comfy_extras.nodes_load_3d",
+  "category": "3d",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "preview",
+   "preview 3d",
+   "3d viewer",
+   "view mesh",
+   "frame 3d",
+   "3d camera output"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "EmptyLatentHunyuan3Dv2": {
+  "input": {
+   "required": {
+    "resolution": [
+     "INT",
+     {
+      "default": 3072,
+      "min": 1,
+      "max": 8192
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "tooltip": "The number of latent images in the batch.",
+      "default": 1,
+      "min": 1,
+      "max": 4096
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "resolution",
+    "batch_size"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "LATENT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "EmptyLatentHunyuan3Dv2",
+  "display_name": "Empty Hunyuan 3D v2 Latent",
+  "description": "",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "model/latent/hunyuan 3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Hunyuan3Dv2Conditioning": {
+  "input": {
+   "required": {
+    "clip_vision_output": [
+     "CLIP_VISION_OUTPUT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_output"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Hunyuan3Dv2Conditioning",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "model/conditioning/hunyuan 3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Hunyuan3Dv2ConditioningMultiView": {
+  "input": {
+   "required": {},
+   "optional": {
+    "front": [
+     "CLIP_VISION_OUTPUT",
+     {}
+    ],
+    "left": [
+     "CLIP_VISION_OUTPUT",
+     {}
+    ],
+    "back": [
+     "CLIP_VISION_OUTPUT",
+     {}
+    ],
+    "right": [
+     "CLIP_VISION_OUTPUT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [],
+   "optional": [
+    "front",
+    "left",
+    "back",
+    "right"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Hunyuan3Dv2ConditioningMultiView",
+  "display_name": null,
+  "description": "",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "model/conditioning/hunyuan 3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "VAEDecodeHunyuan3D": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ],
+    "vae": [
+     "VAE",
+     {}
+    ],
+    "num_chunks": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 8000,
+      "min": 1000,
+      "max": 500000
+     }
+    ],
+    "octree_resolution": [
+     "INT",
+     {
+      "advanced": true,
+      "default": 256,
+      "min": 16,
+      "max": 512
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples",
+    "vae",
+    "num_chunks",
+    "octree_resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "VOXEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "VOXEL"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "VAEDecodeHunyuan3D",
+  "display_name": "Hunyuan 3D VAE Decode",
+  "description": "",
+  "python_module": "comfy_extras.nodes_hunyuan3d",
+  "category": "model/latent/hunyuan 3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Pixal3DConditioning": {
+  "input": {
+   "required": {
+    "clip_vision_model": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-L/16 ClipVision."
+     }
+    ],
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Preprocessed image from ImageCropToMask (pad_factor=1.1 for Pixal3D)."
+     }
+    ],
+    "camera_angle_x": [
+     "FLOAT",
+     {
+      "display_name": "fov",
+      "tooltip": "Horizontal FOV in degrees. Wire a MoGeGeometryToFOV (axis='horizontal', unit='degrees') for a per-image FoV (matches upstream default).",
+      "default": 49.13,
+      "min": 1.0,
+      "max": 170.0,
+      "step": 0.01
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_model",
+    "image",
+    "camera_angle_x"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Pixal3DConditioning",
+  "display_name": "Pixal3D Conditioning",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Pixal3DMultiViewConditioning": {
+  "input": {
+   "required": {
+    "clip_vision_model": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-L/16 ClipVision with bundled NAF weights."
+     }
+    ],
+    "fov": [
+     "FLOAT",
+     {
+      "tooltip": "Horizontal FOV in degrees of the views as framed: 20 for rig renders and most multi-view generators, or MoGeGeometryToFOV on one of the views for photos.",
+      "default": 20.0,
+      "min": 1.0,
+      "max": 170.0,
+      "step": 0.01,
+      "round": false
+     }
+    ]
+   },
+   "optional": {
+    "front": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's front side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "left": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's left side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "back": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's back side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ],
+    "right": [
+     "IMAGE",
+     {
+      "tooltip": "Square view of the object's right side, with alpha or on a black background, framed like the rig: the object spans about 1/1.1 of the frame at its widest, the same scale in every view. The first connected view (front, left, back, right order) is the front the mesh is posed to."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision_model",
+    "fov"
+   ],
+   "optional": [
+    "front",
+    "left",
+    "back",
+    "right"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Pixal3DMultiViewConditioning",
+  "display_name": "Pixal3D Multi-View Conditioning",
+  "description": "",
+  "python_module": "comfy_extras.nodes_trellis2",
+  "category": "model/conditioning/trellis",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3Conditioning": {
+  "input": {
+   "required": {
+    "clip_vision": [
+     "CLIP_VISION",
+     {
+      "tooltip": "DINOv3 ViT-H/16+."
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "SDF grid of this stage; use the model of the same resolution. The images are also encoded for the later stages.",
+      "default": "512",
+      "multiselect": false,
+      "options": [
+       "512",
+       "1024",
+       "1536"
+      ]
+     }
+    ],
+    "mesh": [
+     "MESH",
+     {
+      "tooltip": "The coarse mesh in the orientation of the front image."
+     }
+    ],
+    "front_image": [
+     "IMAGE",
+     {
+      "tooltip": "The front image, aligned with the mesh. Clay renders or normal-map images give the most surface detail; detail that is only painted in a colour photo is mostly lost."
+     }
+    ]
+   },
+   "optional": {
+    "front_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask, e.g. from Remove Background. Without one the whole image is the subject."
+     }
+    ],
+    "left_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's left side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "left_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the left image.",
+      "advanced": true
+     }
+    ],
+    "back_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's back side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "back_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the back image.",
+      "advanced": true
+     }
+    ],
+    "right_image": [
+     "IMAGE",
+     {
+      "tooltip": "The character's right side, seen square on, framed (same scale and height) and lit like the front image. Every step also predicts the mesh from each extra view, blended in where the surface faces that view.",
+      "advanced": true
+     }
+    ],
+    "right_mask": [
+     "MASK",
+     {
+      "tooltip": "Foreground mask of the right image.",
+      "advanced": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "clip_vision",
+    "resolution",
+    "mesh",
+    "front_image"
+   ],
+   "optional": [
+    "front_mask",
+    "left_image",
+    "left_mask",
+    "back_image",
+    "back_mask",
+    "right_image",
+    "right_mask"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3Conditioning",
+  "display_name": "Direct3D-V3 Conditioning",
+  "description": "Encodes the images and voxelizes the mesh into the sparse structure of the first Direct3D-V3 stage. The stages are 512, 1024 and 1536, each with its own model; the cascade can start at any of them, and Direct3D-V3 Upsample Stage sets up the later ones.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/conditioning/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3UpsampleStage": {
+  "input": {
+   "required": {
+    "positive": [
+     "CONDITIONING",
+     {
+      "tooltip": "The positive of the previous stage."
+     }
+    ],
+    "samples": [
+     "LATENT",
+     {
+      "tooltip": "The previous stage's sampled latent."
+     }
+    ],
+    "resolution": [
+     "COMBO",
+     {
+      "tooltip": "SDF grid of this stage; use the model of the same resolution.",
+      "default": "1024",
+      "multiselect": false,
+      "options": [
+       "1024",
+       "1536"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "positive",
+    "samples",
+    "resolution"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "CONDITIONING",
+   "CONDITIONING",
+   "LATENT"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "positive",
+   "negative",
+   "LATENT"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3UpsampleStage",
+  "display_name": "Direct3D-V3 Upsample Stage",
+  "description": "Sets up the next stage of the cascade from the previous stage's sampled latent: decodes it and voxelizes it at the higher resolution, with the image features of the first stage.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/conditioning/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Direct3DV3Decode": {
+  "input": {
+   "required": {
+    "samples": [
+     "LATENT",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "samples"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Direct3DV3Decode",
+  "display_name": "Direct3D-V3 Decode",
+  "description": "Extracts the surface of the sampled SDF (Surface Nets) in the frame of the input mesh.",
+  "python_module": "comfy_extras.nodes_direct3d_v3",
+  "category": "model/latent/direct3d_v3",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "MeshToFile3D": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH",
+     {}
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model_3d"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "MeshToFile3D",
+  "display_name": "Create 3D File (from Mesh)",
+  "description": "Serialize a mesh to a GLB File3D object for Save / Preview 3D nodes, carrying its UVs, colors, normals, texture, normal/occlusion/emissive maps and material. Supports one item per batch only.",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "mesh to glb",
+   "mesh to file",
+   "export mesh"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Get3DComponents": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+     {
+      "tooltip": "3D model file from Load 3D or another 3D node. FBX/USDZ are not supported - convert to GLB first."
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MESH"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mesh"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Get3DComponents",
+  "display_name": "Get 3D Components",
+  "description": "Parse a 3D model file (GLB, GLTF, OBJ, STL) into an editable MESH for the mesh-processing nodes (decimate, remesh, UV unwrap, bake, ...). All scene nodes/primitives are merged into one mesh with their transforms applied; textures and material factors come from the first material. Counterpart of MeshToFile3D.",
+  "python_module": "comfy_extras.nodes_mesh_io",
+  "category": "3d",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": true,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "file 3d to mesh",
+   "extract mesh",
+   "convert 3d",
+   "parse glb",
+   "import mesh",
+   "load mesh from file",
+   "file to mesh"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SplatToFile3D": {
+  "input": {
+   "required": {
+    "splat": [
+     "SPLAT",
+     {}
+    ],
+    "format": [
+     "COMBO",
+     {
+      "tooltip": "ply: standard 3D Gaussian Splat with full spherical harmonics. ksplat: mkkellogg SplatBuffer (level 0, uncompressed), base color only spz: Niantic gzip-compressed (~10x smaller), base color only ",
+      "multiselect": false,
+      "options": [
+       "ply",
+       "ksplat",
+       "spz"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "splat",
+    "format"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_SPLAT_ANY"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model_3d"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SplatToFile3D",
+  "display_name": "Create 3D File (from Splat)",
+  "description": "Serialize a gaussian splat to a File3D object for Save / Preview 3D nodes. Supports one item per batch only.",
+  "python_module": "comfy_extras.nodes_gaussian_splat",
+  "category": "3d/splat",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "gaussian to ply",
+   "splat to file",
+   "export gaussian"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "File3DToSplat": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D,FILE_3D_SPLAT_ANY,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_KSPLAT,FILE_3D_SPZ",
+     {
+      "tooltip": "A gaussian splat 3D file"
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "SPLAT"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "splat"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "File3DToSplat",
+  "display_name": "Get Splat",
+  "description": "Parse a splat File3D into a gaussian splat. Inverse of Create 3D File (from Splat). Supported format:  PLY, SPLAT, KSPLAT, SPZ. PLY carries full spherical harmonics, the other formats are base color only. Format is auto-detected from the file contents.",
+  "python_module": "comfy_extras.nodes_gaussian_splat",
+  "category": "3d/splat",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "load splat",
+   "ply to splat",
+   "import splat",
+   "file to splat"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SAM3DBody_Loader": {
+  "input": {
+   "required": {
+    "model_file": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": []
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_file"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "SAM3D_BODY_MODEL"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "sam3d_body_model"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SAM3DBody_Loader",
+  "display_name": "Load SAM3D Body Model",
+  "description": "",
+  "python_module": "comfy_extras.nodes_sam3d_body",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SAM3DBody_Predict": {
+  "input": {
+   "required": {
+    "sam3d_body_model": [
+     "SAM3D_BODY_MODEL",
+     {}
+    ],
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "run_hand_refinement": [
+     "BOOLEAN",
+     {
+      "tooltip": "Improves hand pose at the cost of extra inference time and memory use",
+      "default": true
+     }
+    ],
+    "fov": [
+     "FLOAT",
+     {
+      "tooltip": "Vertical FoV in degrees. Affects predicted depth and absolute scale. 0 = fall back to ~53\u00b0 (16:9).",
+      "advanced": true
+     }
+    ],
+    "batch_size": [
+     "INT",
+     {
+      "tooltip": "Max person crops to process as a batch. Larger values use more VRAM for faster inference.",
+      "advanced": true,
+      "default": 64,
+      "min": 1,
+      "max": 512,
+      "step": 1
+     }
+    ]
+   },
+   "optional": {
+    "track_data": [
+     "SAM3_TRACK_DATA",
+     {
+      "tooltip": "Tracking data from SAM3 Video Track, required for multi-person detection"
+     }
+    ],
+    "bboxes": [
+     "BOUNDING_BOX",
+     {
+      "tooltip": "Per-frame bounding boxes used for better detection. Can be used as an alternative to tracking data. ",
+      "default": {
+       "x": 0,
+       "y": 0,
+       "width": 512,
+       "height": 512
+      },
+      "socketless": true,
+      "forceInput": true
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sam3d_body_model",
+    "image",
+    "run_hand_refinement",
+    "fov",
+    "batch_size"
+   ],
+   "optional": [
+    "track_data",
+    "bboxes"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MHR_POSE_DATA"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mhr_pose_data"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SAM3DBody_Predict",
+  "display_name": "Run SAM3D Body Prediction",
+  "description": "",
+  "python_module": "comfy_extras.nodes_sam3d_body",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SAM3DBody_FaceExpression": {
+  "input": {
+   "required": {
+    "sam3d_body_model": [
+     "SAM3D_BODY_MODEL",
+     {}
+    ],
+    "mhr_pose_data": [
+     "MHR_POSE_DATA",
+     {}
+    ],
+    "image": [
+     "IMAGE",
+     {}
+    ],
+    "strength": [
+     "FLOAT",
+     {
+      "tooltip": "Global multiplier on all blendshapes. >1 exaggerates.",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.05
+     }
+    ],
+    "mouth_strength": [
+     "FLOAT",
+     {
+      "tooltip": "Multiplier on mouth/jaw shapes. MediaPipe's jawOpen saturates near 1.0.",
+      "advanced": true,
+      "default": 1.0,
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.05
+     }
+    ],
+    "eye_strength": [
+     "FLOAT",
+     {
+      "tooltip": "Multiplier on eye shapes. MediaPipe rarely exceeds 0.5; 2-3x often needed.",
+      "advanced": true,
+      "default": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.05
+     }
+    ],
+    "brow_strength": [
+     "FLOAT",
+     {
+      "tooltip": "Multiplier on brow/cheek/sneer shapes. MediaPipe outputs ~0.1-0.3; 2-3x.",
+      "advanced": true,
+      "default": 2.0,
+      "min": 0.0,
+      "max": 4.0,
+      "step": 0.05
+     }
+    ],
+    "input_threshold": [
+     "FLOAT",
+     {
+      "tooltip": "Deadzone on MediaPipe's raw output (below = zero, above = linear remap). ",
+      "advanced": true,
+      "default": 0.02,
+      "min": 0.0,
+      "max": 0.5,
+      "step": 0.01
+     }
+    ],
+    "blendshape_smooth_window": [
+     "INT",
+     {
+      "tooltip": "Gaussian window on MediaPipe's per-frame signal before MHR mapping. MediaPipe's raw output swings 30-70% frame-to-frame on static faces. 1 = disabled. Use odd values.",
+      "advanced": true,
+      "default": 7,
+      "min": 1,
+      "max": 31,
+      "step": 2
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "sam3d_body_model",
+    "mhr_pose_data",
+    "image",
+    "strength",
+    "mouth_strength",
+    "eye_strength",
+    "brow_strength",
+    "input_threshold",
+    "blendshape_smooth_window"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MHR_POSE_DATA"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mhr_pose_data"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SAM3DBody_FaceExpression",
+  "display_name": "Face Expression to SAM3D Body",
+  "description": "Drive MHR face blendshapes from the core MediaPipe Face Landmarker.",
+  "python_module": "comfy_extras.nodes_sam3d_body",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SAM3DBody_Smooth": {
+  "input": {
+   "required": {
+    "mhr_pose_data": [
+     "MHR_POSE_DATA",
+     {}
+    ],
+    "strength": [
+     "FLOAT",
+     {
+      "tooltip": "Smoothing strength. 0 = raw, 1 = smoothed.",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05
+     }
+    ],
+    "method": [
+     "COMBO",
+     {
+      "tooltip": "gaussian: symmetric weighted average, best general-purpose smoother.\nsavgol: sliding polynomial fit, preserves sharp peaks.",
+      "default": "savgol",
+      "multiselect": false,
+      "options": [
+       "gaussian",
+       "savgol"
+      ]
+     }
+    ],
+    "window": [
+     "INT",
+     {
+      "tooltip": "Temporal window in frames (odd values).",
+      "advanced": true,
+      "default": 7,
+      "min": 1,
+      "max": 51,
+      "step": 2
+     }
+    ],
+    "rotation_threshold_degrees": [
+     "FLOAT",
+     {
+      "tooltip": "Disables smoothing for this root rotation rate (degree/frame) to preserve fast spins. 30\u00b0 suits most content, low values might disable smoothing on ordinary jitter and silently impacts quality. 0 = disable.",
+      "advanced": true,
+      "default": 30.0,
+      "min": 0.0,
+      "max": 90.0,
+      "step": 1.0
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mhr_pose_data",
+    "strength",
+    "method",
+    "window",
+    "rotation_threshold_degrees"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "MHR_POSE_DATA"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "mhr_pose_data"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SAM3DBody_Smooth",
+  "display_name": "Smooth SAM3D Body Pose Data",
+  "description": "Reduce frame-to-frame jitter via temporal smoothing.",
+  "python_module": "comfy_extras.nodes_sam3d_body",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SAM3DBody_Render": {
+  "input": {
+   "required": {
+    "pose_data": [
+     "MHR_POSE_DATA,KIMODO_POSE_DATA",
+     {
+      "tooltip": "MHR pose data, or external Y-up rig pose data (KimodoSample). All render styles work for external rigs that carry OpenPose joint maps in their _skeleton_override (KimodoSample does)."
+     }
+    ],
+    "width": [
+     "INT",
+     {
+      "tooltip": "Output width in pixels. 0 = use pose data's native image_size. If only one of width/height is set, the other is derived preserving the original aspect.",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 8
+     }
+    ],
+    "height": [
+     "INT",
+     {
+      "tooltip": "Output height in pixels. 0 = use pose data's native image_size. If only one of width/height is set, the other is derived preserving the original aspect.",
+      "default": 0,
+      "min": 0,
+      "max": 16384,
+      "step": 8
+     }
+    ],
+    "render_style": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "'mesh' = 3D MHR mesh rasterized through the camera. 'silhouette' = binary mask of the mesh. 'openpose_2d' = flat 2D skeleton 'openpose_3d' = openpose skeleton as flat-shaded 3D model 'scail' = SCAIL 3D capsules ",
+      "options": [
+       {
+        "key": "mesh",
+        "inputs": {
+         "required": {
+          "shader": [
+           "COMFY_DYNAMICCOMBO_V3",
+           {
+            "tooltip": "Preset shader. 'normals' = current surface normal in camera space (OpenGL Y+ normal-map convention: +X\u2192R, +Y\u2192G, +Z\u2192B). 'rainbow' = RealisDance style body-Y jet; the 'rainbow_face_*' variants override face verts with normal/per-region colors; 'depth' = linear gray.",
+            "options": [
+             {
+              "key": "default",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "normals",
+              "inputs": {
+               "required": {}
+              }
+             },
+             {
+              "key": "rainbow",
+              "inputs": {
+               "required": {
+                "rainbow_tilt_z": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around Z (forward). Differentiates left/right.",
+                  "default": -35.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ],
+                "rainbow_tilt_x": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around X (right). Differentiates front/back.",
+                  "default": 0.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "rainbow_face_normal",
+              "inputs": {
+               "required": {
+                "rainbow_tilt_z": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around Z (forward). Differentiates left/right.",
+                  "default": -35.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ],
+                "rainbow_tilt_x": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around X (right). Differentiates front/back.",
+                  "default": 0.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "rainbow_face_semantic",
+              "inputs": {
+               "required": {
+                "rainbow_tilt_z": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around Z (forward). Differentiates left/right.",
+                  "default": -35.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ],
+                "rainbow_tilt_x": [
+                 "FLOAT",
+                 {
+                  "tooltip": "Rotate rainbow jet axis around X (right). Differentiates front/back.",
+                  "default": 0.0,
+                  "min": -90.0,
+                  "max": 90.0,
+                  "step": 0.5
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "key": "depth",
+              "inputs": {
+               "required": {}
+              }
+             }
+            ]
+           }
+          ],
+          "opacity": [
+           "FLOAT",
+           {
+            "tooltip": "Mesh alpha over the background image, or over black when none is connected.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+           }
+          ],
+          "person_palette_falloff": [
+           "FLOAT",
+           {
+            "tooltip": "Per-person desaturation toward white: track k gets a (1 - falloff^k) pastel mix (SCAIL 'softer second person'). 1.0 = off.",
+            "default": 0.6,
+            "min": 0.1,
+            "max": 1.0,
+            "step": 0.05
+           }
+          ],
+          "region": [
+           "COMBO",
+           {
+            "tooltip": "'hands_only' filters faces via the precomputed `hand_vert_mask` (LBS weights against canonical hand KPs) \u2014 isolates the hand mesh for debugging. Falls back to full mesh if the mask is missing.",
+            "default": "full_body",
+            "multiselect": false,
+            "options": [
+             "full_body",
+             "hands_only"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "silhouette",
+        "inputs": {
+         "required": {}
+        }
+       },
+       {
+        "key": "openpose_2d",
+        "inputs": {
+         "required": {
+          "marker_radius_px": [
+           "INT",
+           {
+            "tooltip": "Body keypoint dot radius (px).",
+            "default": 4,
+            "min": 1,
+            "max": 32,
+            "step": 1
+           }
+          ],
+          "stick_width_px": [
+           "INT",
+           {
+            "tooltip": "Body limb ellipse half-width (px). DWPose default = 4.",
+            "default": 4,
+            "min": 1,
+            "max": 32,
+            "step": 1
+           }
+          ],
+          "limb_alpha": [
+           "FLOAT",
+           {
+            "tooltip": "Per-limb alpha. DWPose default = 0.6.",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05
+           }
+          ],
+          "face_style": [
+           "COMBO",
+           {
+            "tooltip": "'full' = all face landmarks (sapiens-238 if present, else rig-fallback ~30). 'eyes_mouth' = rig-fallback subset (~12 dots: eyes + outer lips only). 'disabled' = no face dots.",
+            "default": "disabled",
+            "multiselect": false,
+            "options": [
+             "disabled",
+             "full",
+             "eyes_mouth"
+            ]
+           }
+          ],
+          "hand_style": [
+           "COMBO",
+           {
+            "tooltip": "Draw 21+21 hand keypoints + sticks. 'disabled' = no hands. 'dwpose' = solid-blue dots; 'openpose' = rainbow dots.",
+            "default": "disabled",
+            "multiselect": false,
+            "options": [
+             "disabled",
+             "dwpose",
+             "openpose"
+            ]
+           }
+          ],
+          "person_palette_falloff": [
+           "FLOAT",
+           {
+            "tooltip": "Per-person desaturation: track k blends toward white by 1 - falloff^k. Track 0 stays vivid; 1.0 disables falloff.",
+            "default": 0.6,
+            "min": 0.1,
+            "max": 1.0,
+            "step": 0.05
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "openpose_3d",
+        "inputs": {
+         "required": {
+          "radius_m": [
+           "FLOAT",
+           {
+            "tooltip": "Limb capsule radius in meters (thin = stick-like).",
+            "default": 0.015,
+            "min": 0.004,
+            "max": 0.1,
+            "step": 0.001
+           }
+          ],
+          "include_hands": [
+           "BOOLEAN",
+           {
+            "tooltip": "Draw 21+21 hand keypoints as 3D capsules.",
+            "default": true
+           }
+          ],
+          "person_palette_falloff": [
+           "FLOAT",
+           {
+            "tooltip": "Per-person desaturation: track k blends toward white by 1 - falloff^k. Track 0 stays vivid; 1.0 disables falloff.",
+            "default": 0.6,
+            "min": 0.1,
+            "max": 1.0,
+            "step": 0.05
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "scail",
+        "inputs": {
+         "required": {
+          "radius_m": [
+           "FLOAT",
+           {
+            "tooltip": "Capsule radius in meters (SCAIL reference: ~0.022 m).",
+            "default": 0.022,
+            "min": 0.005,
+            "max": 0.2,
+            "step": 0.001
+           }
+          ],
+          "hand_style": [
+           "COMBO",
+           {
+            "tooltip": "Composite 2D OpenPose hands on top of the 3D capsule body (matches SCAIL \u2014 no 3D hand capsules). 'disabled' = no hands. 'dwpose' = solid-blue hand dots; 'openpose' = rainbow dots. Sticks stay rainbow per-finger either way.",
+            "default": "dwpose",
+            "multiselect": false,
+            "options": [
+             "disabled",
+             "dwpose",
+             "openpose"
+            ]
+           }
+          ],
+          "face_style": [
+           "COMBO",
+           {
+            "tooltip": "'full' = all face landmarks (sapiens-238 if present, else rig-fallback ~30). 'eyes_mouth' = rig-fallback subset (~12 dots: eyes + outer lips only). 'disabled' = no face dots.",
+            "default": "disabled",
+            "multiselect": false,
+            "options": [
+             "disabled",
+             "full",
+             "eyes_mouth"
+            ]
+           }
+          ],
+          "person_palette_falloff": [
+           "FLOAT",
+           {
+            "tooltip": "Per-person desaturation: track k blends toward white by 1 - falloff^k. Track 0 stays vivid; 1.0 disables falloff.",
+            "default": 0.6,
+            "min": 0.1,
+            "max": 1.0,
+            "step": 0.05
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "background": [
+     "IMAGE",
+     {
+      "tooltip": "Per-frame background. Omitted = black canvas."
+     }
+    ],
+    "camera_info": [
+     "LOAD3D_CAMERA",
+     {
+      "tooltip": "Free 6DOF camera override. When wired, the pose is re-projected through this camera (position/target/zoom/rotation/FoV) instead of the predicted one. "
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "pose_data",
+    "width",
+    "height",
+    "render_style"
+   ],
+   "optional": [
+    "background",
+    "camera_info"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "image"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "SAM3DBody_Render",
+  "display_name": "Render 3D Body Pose",
+  "description": "",
+  "python_module": "comfy_extras.nodes_sam3d_body",
+  "category": "image/detection",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "Render SAM3D Body",
+   "sam3d render",
+   "kimodo render"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "TencentHunyuan3D36TextToModelNode": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "Up to 1024 characters.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "style": [
+     "COMBO",
+     {
+      "tooltip": "qinghuaci is blue-and-white porcelain.",
+      "default": "none",
+      "multiselect": false,
+      "options": [
+       "none",
+       "cartoon",
+       "china_style",
+       "cyberpunk",
+       "qinghuaci",
+       "sculpture"
+      ]
+     }
+    ],
+    "face_count": [
+     "INT",
+     {
+      "tooltip": "Approximate target; the result can differ.",
+      "default": 500000,
+      "min": 1000,
+      "max": 2000000
+     }
+    ],
+    "generate_type": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Geometry returns an untextured mesh as GLB only.",
+      "options": [
+       {
+        "key": "Normal",
+        "inputs": {
+         "required": {
+          "texture_resolution": [
+           "COMBO",
+           {
+            "default": "4k",
+            "multiselect": false,
+            "options": [
+             "2k",
+             "4k",
+             "8k"
+            ]
+           }
+          ],
+          "pbr": [
+           "BOOLEAN",
+           {
+            "default": false
+           }
+          ],
+          "bake_lighting": [
+           "BOOLEAN",
+           {
+            "tooltip": "Bake lighting and shadows into the texture. Off keeps flat base colors that relight correctly in 3D apps.",
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Geometry",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "style",
+    "face_count",
+    "generate_type",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB",
+   "FILE_3D_OBJ",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "GLB",
+   "OBJ",
+   "texture_image",
+   "metallic",
+   "normal",
+   "roughness"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "TencentHunyuan3D36TextToModelNode",
+  "display_name": "Hy3D 3.6: Text to Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_hunyuan3d",
+  "category": "partner/3d/Tencent",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "generate_type",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n                widgets.generate_type = \"geometry\"\n                  ? {\"type\":\"usd\",\"usd\":1.144}\n                  : {\"type\":\"usd\",\"usd\":2.86}\n                "
+  },
+  "search_aliases": [
+   "Hunyuan3D"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "TencentHunyuan3D36ImageToModelNode": {
+  "input": {
+   "required": {
+    "image": [
+     "IMAGE",
+     {
+      "tooltip": "Front view."
+     }
+    ],
+    "face_count": [
+     "INT",
+     {
+      "tooltip": "Approximate target; the result can differ.",
+      "default": 500000,
+      "min": 1000,
+      "max": 2000000
+     }
+    ],
+    "generate_type": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Geometry returns an untextured mesh as GLB only.",
+      "options": [
+       {
+        "key": "Normal",
+        "inputs": {
+         "required": {
+          "texture_resolution": [
+           "COMBO",
+           {
+            "default": "4k",
+            "multiselect": false,
+            "options": [
+             "2k",
+             "4k",
+             "8k"
+            ]
+           }
+          ],
+          "pbr": [
+           "BOOLEAN",
+           {
+            "default": false
+           }
+          ],
+          "bake_lighting": [
+           "BOOLEAN",
+           {
+            "tooltip": "Bake lighting and shadows into the texture. Off keeps flat base colors that relight correctly in 3D apps.",
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Geometry",
+        "inputs": {
+         "required": {}
+        }
+       }
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "optional": {
+    "image_left": [
+     "IMAGE",
+     {}
+    ],
+    "image_right": [
+     "IMAGE",
+     {}
+    ],
+    "image_back": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ],
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "image",
+    "face_count",
+    "generate_type",
+    "seed"
+   ],
+   "optional": [
+    "image_left",
+    "image_right",
+    "image_back"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source",
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB",
+   "FILE_3D_OBJ",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "GLB",
+   "OBJ",
+   "texture_image",
+   "metallic",
+   "normal",
+   "roughness"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "TencentHunyuan3D36ImageToModelNode",
+  "display_name": "Hy3D 3.6: Image(s) to Model",
+  "description": "",
+  "python_module": "comfy_api_nodes.nodes_hunyuan3d",
+  "category": "partner/3d/Tencent",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "generate_type",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     }
+    ],
+    "inputs": [
+     "image_left",
+     "image_right",
+     "image_back"
+    ],
+    "input_groups": []
+   },
+   "expr": "\n                (\n                  $multiview := inputs.image_left.connected or inputs.image_right.connected\n                    or inputs.image_back.connected;\n                  widgets.generate_type = \"geometry\"\n                    ? {\"type\":\"usd\",\"usd\": $multiview ? 1.144 : 0.858}\n                    : {\"type\":\"usd\",\"usd\": $multiview ? 2.86 : 2.002}\n                )\n                "
+  },
+  "search_aliases": [
+   "Hunyuan3D"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "TencentModelTo3DUVNode": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_GLB,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D",
+     {
+      "tooltip": "Input 3D model (GLB, OBJ, or FBX)"
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 1,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_OBJ",
+   "FILE_3D_FBX",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "OBJ",
+   "FBX",
+   "uv_image"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "TencentModelTo3DUVNode",
+  "display_name": "Hy3D: Model to UV",
+  "description": "Perform UV unfolding on a 3D model to generate UV texture. Input model must have less than 30000 faces.",
+  "python_module": "comfy_api_nodes.nodes_hunyuan3d",
+  "category": "partner/3d/Tencent",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.2}"
+  },
+  "search_aliases": [
+   "Hunyuan3D"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Tencent3DTextureEditNode": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_FBX,FILE_3D",
+     {
+      "tooltip": "3D model in FBX format. Model should have less than 100000 faces."
+     }
+    ],
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "Describes texture editing. Supports up to 1024 UTF-8 characters.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d",
+    "prompt",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_GLB",
+   "FILE_3D_OBJ",
+   "IMAGE"
+  ],
+  "output_is_list": [
+   false,
+   false,
+   false
+  ],
+  "output_name": [
+   "GLB",
+   "OBJ",
+   "texture_image"
+  ],
+  "output_tooltips": [
+   null,
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Tencent3DTextureEditNode",
+  "display_name": "Hy3D: 3D Texture Edit",
+  "description": "After inputting the 3D model, perform 3D model texture redrawing.",
+  "python_module": "comfy_api_nodes.nodes_hunyuan3d",
+  "category": "partner/3d/Tencent",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\": 0.6}"
+  },
+  "search_aliases": [
+   "Hunyuan3D"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Tencent3DPartNode": {
+  "input": {
+   "required": {
+    "model_3d": [
+     "FILE_3D_FBX,FILE_3D",
+     {
+      "tooltip": "3D model in FBX format. Model should have less than 30000 faces."
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "tooltip": "Seed controls whether the node should re-run; results are non-deterministic regardless of seed.",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "model_3d",
+    "seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D_FBX"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "FBX"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Tencent3DPartNode",
+  "display_name": "Hy3D: 3D Part",
+  "description": "Automatically perform component identification and generation based on the model structure.",
+  "python_module": "comfy_api_nodes.nodes_hunyuan3d",
+  "category": "partner/3d/Tencent",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.6}"
+  },
+  "search_aliases": [
+   "Hunyuan3D"
+  ],
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "RecraftStyleV3DigitalIllustration": {
+  "input": {
+   "required": {
+    "substyle": [
+     "COMBO",
+     {
+      "multiselect": false,
+      "options": [
+       "None",
+       "2d_art_poster",
+       "2d_art_poster_2",
+       "antiquarian",
+       "bold_fantasy",
+       "child_book",
+       "child_books",
+       "cover",
+       "crosshatch",
+       "digital_engraving",
+       "engraving_color",
+       "expressionism",
+       "freehand_details",
+       "grain",
+       "grain_20",
+       "graphic_intensity",
+       "hand_drawn",
+       "hand_drawn_outline",
+       "handmade_3d",
+       "hard_comics",
+       "infantile_sketch",
+       "long_shadow",
+       "modern_folk",
+       "multicolor",
+       "neon_calm",
+       "noir",
+       "nostalgic_pastel",
+       "outline_details",
+       "pastel_gradient",
+       "pastel_sketch",
+       "pixel_art",
+       "plastic",
+       "pop_art",
+       "pop_renaissance",
+       "seamless",
+       "street_art",
+       "tablet_sketch",
+       "urban_glow",
+       "urban_sketching",
+       "vanilla_dreams",
+       "young_adult_book",
+       "young_adult_book_2"
+      ]
+     }
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "substyle"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "RECRAFT_V3_STYLE"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "recraft_style"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "RecraftStyleV3DigitalIllustration",
+  "display_name": "Recraft Style - Digital Illustration",
+  "description": "Select realistic_image style and optional substyle.",
+  "python_module": "comfy_api_nodes.nodes_recraft",
+  "category": "partner/image/Recraft",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Regular": {
+  "input": {
+   "required": {
+    "Images": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "optional": {
+    "Seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "display": "number"
+     }
+    ],
+    "Material_Type": [
+     "COMBO",
+     {
+      "default": "PBR",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded"
+      ]
+     }
+    ],
+    "Polygon_count": [
+     "COMBO",
+     {
+      "default": "18K-Quad",
+      "multiselect": false,
+      "options": [
+       "4K-Quad",
+       "8K-Quad",
+       "18K-Quad",
+       "50K-Quad",
+       "200K-Triangle"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "Images"
+   ],
+   "optional": [
+    "Seed",
+    "Material_Type",
+    "Polygon_count"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "3D Model Path",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Regular",
+  "display_name": "Rodin 3D Generate - Regular Generate",
+  "description": "Generate 3D Assets using Rodin API",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.4}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Detail": {
+  "input": {
+   "required": {
+    "Images": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "optional": {
+    "Seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "display": "number"
+     }
+    ],
+    "Material_Type": [
+     "COMBO",
+     {
+      "default": "PBR",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded"
+      ]
+     }
+    ],
+    "Polygon_count": [
+     "COMBO",
+     {
+      "default": "18K-Quad",
+      "multiselect": false,
+      "options": [
+       "4K-Quad",
+       "8K-Quad",
+       "18K-Quad",
+       "50K-Quad",
+       "200K-Triangle"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "Images"
+   ],
+   "optional": [
+    "Seed",
+    "Material_Type",
+    "Polygon_count"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "3D Model Path",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Detail",
+  "display_name": "Rodin 3D Generate - Detail Generate",
+  "description": "Generate 3D Assets using Rodin API",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.4}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Smooth": {
+  "input": {
+   "required": {
+    "Images": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "optional": {
+    "Seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "display": "number"
+     }
+    ],
+    "Material_Type": [
+     "COMBO",
+     {
+      "default": "PBR",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded"
+      ]
+     }
+    ],
+    "Polygon_count": [
+     "COMBO",
+     {
+      "default": "18K-Quad",
+      "multiselect": false,
+      "options": [
+       "4K-Quad",
+       "8K-Quad",
+       "18K-Quad",
+       "50K-Quad",
+       "200K-Triangle"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "Images"
+   ],
+   "optional": [
+    "Seed",
+    "Material_Type",
+    "Polygon_count"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "3D Model Path",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Smooth",
+  "display_name": "Rodin 3D Generate - Smooth Generate",
+  "description": "Generate 3D Assets using Rodin API",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.4}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Sketch": {
+  "input": {
+   "required": {
+    "Images": [
+     "IMAGE",
+     {}
+    ]
+   },
+   "optional": {
+    "Seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "Images"
+   ],
+   "optional": [
+    "Seed"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "3D Model Path",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Sketch",
+  "display_name": "Rodin 3D Generate - Sketch Generate",
+  "description": "Generate 3D Assets using Rodin API",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.4}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Gen2": {
+  "input": {
+   "required": {
+    "Images": [
+     "IMAGE",
+     {}
+    ],
+    "TAPose": [
+     "BOOLEAN",
+     {
+      "advanced": true,
+      "default": false
+     }
+    ]
+   },
+   "optional": {
+    "Seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "display": "number"
+     }
+    ],
+    "Material_Type": [
+     "COMBO",
+     {
+      "default": "PBR",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded"
+      ]
+     }
+    ],
+    "Polygon_count": [
+     "COMBO",
+     {
+      "default": "500K-Triangle",
+      "multiselect": false,
+      "options": [
+       "4K-Quad",
+       "8K-Quad",
+       "18K-Quad",
+       "50K-Quad",
+       "2K-Triangle",
+       "20K-Triangle",
+       "150K-Triangle",
+       "500K-Triangle"
+      ]
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "Images",
+    "TAPose"
+   ],
+   "optional": [
+    "Seed",
+    "Material_Type",
+    "Polygon_count"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "STRING",
+   "FILE_3D_GLB"
+  ],
+  "output_is_list": [
+   false,
+   false
+  ],
+  "output_name": [
+   "3D Model Path",
+   "GLB"
+  ],
+  "output_tooltips": [
+   null,
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Gen2",
+  "display_name": "Rodin 3D Generate - Gen-2 Generate",
+  "description": "Generate 3D Assets using Rodin API",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "{\"type\":\"usd\",\"usd\":0.4}"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Gen25_Image": {
+  "input": {
+   "required": {
+    "images": [
+     "COMFY_AUTOGROW_V3",
+     {
+      "tooltip": "1-5 images. The first image is used for materials when multi-view.",
+      "template": {
+       "input": {
+        "required": {
+         "image": [
+          "IMAGE",
+          {}
+         ]
+        }
+       },
+       "prefix": "image",
+       "min": 1,
+       "max": 5
+      }
+     }
+    ],
+    "mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Generation mode. Regular = balanced. Fast = 1K-20K faces for rapid prototyping. Extreme-High = 20K-2M faces with optional micro details.",
+      "options": [
+       {
+        "key": "Regular",
+        "inputs": {
+         "required": {
+          "tier": [
+           "COMBO",
+           {
+            "tooltip": "Quality tier. Higher tiers produce higher-fidelity geometry.",
+            "default": "Gen-2.5-High",
+            "multiselect": false,
+            "options": [
+             "Gen-2.5-Low",
+             "Gen-2.5-Medium",
+             "Gen-2.5-High"
+            ]
+           }
+          ],
+          "polygon_count": [
+           "COMBO",
+           {
+            "tooltip": "Preset face count. 'Default' uses the server's default for the selected tier.",
+            "default": "Default",
+            "multiselect": false,
+            "options": [
+             "Default",
+             "4K-Quad",
+             "8K-Quad",
+             "18K-Quad",
+             "50K-Quad",
+             "2K-Triangle",
+             "20K-Triangle",
+             "150K-Triangle",
+             "500K-Triangle",
+             "1M-Triangle"
+            ]
+           }
+          ],
+          "creative": [
+           "BOOLEAN",
+           {
+            "tooltip": "Creative mode (Medium/High only). Enhances generative robustness.",
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Fast",
+        "inputs": {
+         "required": {
+          "tier": [
+           "COMBO",
+           {
+            "default": "Gen-2.5-Low",
+            "multiselect": false,
+            "options": [
+             "Gen-2.5-Extreme-Low",
+             "Gen-2.5-Low",
+             "Gen-2.5-Medium",
+             "Gen-2.5-High"
+            ]
+           }
+          ],
+          "mesh_faces": [
+           "INT",
+           {
+            "tooltip": "Mesh face count (1K-20K in Fast mode).",
+            "default": 20000,
+            "min": 1000,
+            "max": 20000,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Extreme-High",
+        "inputs": {
+         "required": {
+          "mesh_mode": [
+           "COMBO",
+           {
+            "default": "Raw",
+            "multiselect": false,
+            "options": [
+             "Raw",
+             "Quad"
+            ]
+           }
+          ],
+          "mesh_faces": [
+           "INT",
+           {
+            "tooltip": "Mesh face count. Raw mode: 20K-2M. Quad mode: keep under 200K (upstream may reject higher values).",
+            "default": 1000000,
+            "min": 20000,
+            "max": 2000000,
+            "display": "number"
+           }
+          ],
+          "is_micro": [
+           "BOOLEAN",
+           {
+            "tooltip": "Enable micro detail (Extreme-High only).",
+            "default": false
+           }
+          ],
+          "creative": [
+           "BOOLEAN",
+           {
+            "tooltip": "Creative mode. Enhances generative robustness.",
+            "default": false
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "material": [
+     "COMBO",
+     {
+      "default": "Shaded",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded",
+       "All",
+       "None"
+      ]
+     }
+    ],
+    "geometry_file_format": [
+     "COMBO",
+     {
+      "default": "glb",
+      "multiselect": false,
+      "options": [
+       "glb",
+       "fbx",
+       "obj",
+       "stl"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "texture_mode": [
+     "COMBO",
+     {
+      "tooltip": "Texture quality preset. 'Default' uses the server's default for the selected tier.",
+      "default": "Default",
+      "multiselect": false,
+      "options": [
+       "Default",
+       "legacy",
+       "extreme-low",
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "TAPose": [
+     "BOOLEAN",
+     {
+      "tooltip": "T/A pose for human-like models.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "hd_texture": [
+     "BOOLEAN",
+     {
+      "tooltip": "High-quality texture enhancement.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "texture_delight": [
+     "BOOLEAN",
+     {
+      "tooltip": "Remove baked lighting from textures.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "use_original_alpha": [
+     "BOOLEAN",
+     {
+      "tooltip": "Preserve image transparency.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "addon_highpack": [
+     "BOOLEAN",
+     {
+      "tooltip": "HighPack addon: 4K textures and ~16x faces in Quad mode.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "bbox_width": [
+     "INT",
+     {
+      "tooltip": "Bounding-box width (side to side). Set to 0 with the others to skip bbox.",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "bbox_height": [
+     "INT",
+     {
+      "tooltip": "Bounding-box height (vertical).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "bbox_length": [
+     "INT",
+     {
+      "tooltip": "Bounding-box length (front to back).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "height_cm": [
+     "INT",
+     {
+      "tooltip": "Approximate model height in centimeters (0 to skip).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 10000,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "images",
+    "mode",
+    "material",
+    "geometry_file_format"
+   ],
+   "optional": [
+    "texture_mode",
+    "seed",
+    "TAPose",
+    "hd_texture",
+    "texture_delight",
+    "use_original_alpha",
+    "addon_highpack",
+    "bbox_width",
+    "bbox_height",
+    "bbox_length",
+    "height_cm"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model_file"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Gen25_Image",
+  "display_name": "Rodin 3D Gen-2.5 - Image to 3D",
+  "description": "Generate a 3D model from 1-5 reference images via Rodin Gen-2.5. Pick a mode (Fast / Regular / Extreme-High) to tune quality vs. cost.",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "mode",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "addon_highpack",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n(\n  $baseCredits := widgets.mode = \"extreme-high\" ? 1.0 : 0.5;\n  $addonCredits := widgets.addon_highpack ? 1.0 : 0.0;\n  $total := ($baseCredits * 1.5) + ($addonCredits * 0.8);\n  {\"type\":\"usd\",\"usd\": $total}\n)\n"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "Rodin3D_Gen25_Text": {
+  "input": {
+   "required": {
+    "prompt": [
+     "STRING",
+     {
+      "tooltip": "Text prompt for the 3D model.",
+      "default": "",
+      "multiline": true
+     }
+    ],
+    "mode": [
+     "COMFY_DYNAMICCOMBO_V3",
+     {
+      "tooltip": "Generation mode. Regular = balanced. Fast = 1K-20K faces for rapid prototyping. Extreme-High = 20K-2M faces with optional micro details.",
+      "options": [
+       {
+        "key": "Regular",
+        "inputs": {
+         "required": {
+          "tier": [
+           "COMBO",
+           {
+            "tooltip": "Quality tier. Higher tiers produce higher-fidelity geometry.",
+            "default": "Gen-2.5-High",
+            "multiselect": false,
+            "options": [
+             "Gen-2.5-Low",
+             "Gen-2.5-Medium",
+             "Gen-2.5-High"
+            ]
+           }
+          ],
+          "polygon_count": [
+           "COMBO",
+           {
+            "tooltip": "Preset face count. 'Default' uses the server's default for the selected tier.",
+            "default": "Default",
+            "multiselect": false,
+            "options": [
+             "Default",
+             "4K-Quad",
+             "8K-Quad",
+             "18K-Quad",
+             "50K-Quad",
+             "2K-Triangle",
+             "20K-Triangle",
+             "150K-Triangle",
+             "500K-Triangle",
+             "1M-Triangle"
+            ]
+           }
+          ],
+          "creative": [
+           "BOOLEAN",
+           {
+            "tooltip": "Creative mode (Medium/High only). Enhances generative robustness.",
+            "default": false
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Fast",
+        "inputs": {
+         "required": {
+          "tier": [
+           "COMBO",
+           {
+            "default": "Gen-2.5-Low",
+            "multiselect": false,
+            "options": [
+             "Gen-2.5-Extreme-Low",
+             "Gen-2.5-Low",
+             "Gen-2.5-Medium",
+             "Gen-2.5-High"
+            ]
+           }
+          ],
+          "mesh_faces": [
+           "INT",
+           {
+            "tooltip": "Mesh face count (1K-20K in Fast mode).",
+            "default": 20000,
+            "min": 1000,
+            "max": 20000,
+            "display": "number"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "key": "Extreme-High",
+        "inputs": {
+         "required": {
+          "mesh_mode": [
+           "COMBO",
+           {
+            "default": "Raw",
+            "multiselect": false,
+            "options": [
+             "Raw",
+             "Quad"
+            ]
+           }
+          ],
+          "mesh_faces": [
+           "INT",
+           {
+            "tooltip": "Mesh face count. Raw mode: 20K-2M. Quad mode: keep under 200K (upstream may reject higher values).",
+            "default": 1000000,
+            "min": 20000,
+            "max": 2000000,
+            "display": "number"
+           }
+          ],
+          "is_micro": [
+           "BOOLEAN",
+           {
+            "tooltip": "Enable micro detail (Extreme-High only).",
+            "default": false
+           }
+          ],
+          "creative": [
+           "BOOLEAN",
+           {
+            "tooltip": "Creative mode. Enhances generative robustness.",
+            "default": false
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "material": [
+     "COMBO",
+     {
+      "default": "Shaded",
+      "multiselect": false,
+      "options": [
+       "PBR",
+       "Shaded",
+       "All",
+       "None"
+      ]
+     }
+    ],
+    "geometry_file_format": [
+     "COMBO",
+     {
+      "default": "glb",
+      "multiselect": false,
+      "options": [
+       "glb",
+       "fbx",
+       "obj",
+       "stl"
+      ]
+     }
+    ]
+   },
+   "optional": {
+    "texture_mode": [
+     "COMBO",
+     {
+      "tooltip": "Texture quality preset. 'Default' uses the server's default for the selected tier.",
+      "default": "Default",
+      "multiselect": false,
+      "options": [
+       "Default",
+       "legacy",
+       "extreme-low",
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "seed": [
+     "INT",
+     {
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "control_after_generate": true,
+      "display": "number"
+     }
+    ],
+    "TAPose": [
+     "BOOLEAN",
+     {
+      "tooltip": "T/A pose for human-like models.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "hd_texture": [
+     "BOOLEAN",
+     {
+      "tooltip": "High-quality texture enhancement.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "texture_delight": [
+     "BOOLEAN",
+     {
+      "tooltip": "Remove baked lighting from textures.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "addon_highpack": [
+     "BOOLEAN",
+     {
+      "tooltip": "HighPack addon: 4K textures and ~16x faces in Quad mode.",
+      "advanced": true,
+      "default": false
+     }
+    ],
+    "bbox_width": [
+     "INT",
+     {
+      "tooltip": "Bounding-box width (side to side). Set to 0 with the others to skip bbox.",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "bbox_height": [
+     "INT",
+     {
+      "tooltip": "Bounding-box height (vertical).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "bbox_length": [
+     "INT",
+     {
+      "tooltip": "Bounding-box length (front to back).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 300,
+      "display": "number"
+     }
+    ],
+    "height_cm": [
+     "INT",
+     {
+      "tooltip": "Approximate model height in centimeters (0 to skip).",
+      "advanced": true,
+      "default": 0,
+      "min": 0,
+      "max": 10000,
+      "display": "number"
+     }
+    ]
+   },
+   "hidden": {
+    "auth_token_comfy_org": [
+     "AUTH_TOKEN_COMFY_ORG"
+    ],
+    "api_key_comfy_org": [
+     "API_KEY_COMFY_ORG"
+    ],
+    "unique_id": [
+     "UNIQUE_ID"
+    ],
+    "comfy_usage_source": [
+     "COMFY_USAGE_SOURCE"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "prompt",
+    "mode",
+    "material",
+    "geometry_file_format"
+   ],
+   "optional": [
+    "texture_mode",
+    "seed",
+    "TAPose",
+    "hd_texture",
+    "texture_delight",
+    "addon_highpack",
+    "bbox_width",
+    "bbox_height",
+    "bbox_length",
+    "height_cm"
+   ],
+   "hidden": [
+    "auth_token_comfy_org",
+    "api_key_comfy_org",
+    "unique_id",
+    "comfy_usage_source"
+   ]
+  },
+  "is_input_list": false,
+  "output": [
+   "FILE_3D"
+  ],
+  "output_is_list": [
+   false
+  ],
+  "output_name": [
+   "model_file"
+  ],
+  "output_tooltips": [
+   null
+  ],
+  "output_matchtypes": null,
+  "name": "Rodin3D_Gen25_Text",
+  "display_name": "Rodin 3D Gen-2.5 - Text to 3D",
+  "description": "Generate a 3D model from a text prompt via Rodin Gen-2.5. Pick a mode (Fast / Regular / Extreme-High) to tune quality vs. cost.",
+  "python_module": "comfy_api_nodes.nodes_rodin",
+  "category": "partner/3d/Rodin",
+  "output_node": false,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": true,
+  "price_badge": {
+   "engine": "jsonata",
+   "depends_on": {
+    "widgets": [
+     {
+      "name": "mode",
+      "type": "COMFY_DYNAMICCOMBO_V3"
+     },
+     {
+      "name": "addon_highpack",
+      "type": "BOOLEAN"
+     }
+    ],
+    "inputs": [],
+    "input_groups": []
+   },
+   "expr": "\n(\n  $baseCredits := widgets.mode = \"extreme-high\" ? 1.0 : 0.5;\n  $addonCredits := widgets.addon_highpack ? 1.0 : 0.0;\n  $total := ($baseCredits * 1.5) + ($addonCredits * 0.8);\n  {\"type\":\"usd\",\"usd\": $total}\n)\n"
+  },
+  "search_aliases": null,
+  "essentials_category": null,
+  "has_intermediate_output": false
+ },
+ "SaveGLB": {
+  "input": {
+   "required": {
+    "mesh": [
+     "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+     {
+      "tooltip": "Mesh or 3D file to save"
+     }
+    ],
+    "filename_prefix": [
+     "STRING",
+     {
+      "default": "3d/ComfyUI",
+      "multiline": false
+     }
+    ]
+   },
+   "hidden": {
+    "prompt": [
+     "PROMPT"
+    ],
+    "extra_pnginfo": [
+     "EXTRA_PNGINFO"
+    ]
+   }
+  },
+  "input_order": {
+   "required": [
+    "mesh",
+    "filename_prefix"
+   ],
+   "hidden": [
+    "prompt",
+    "extra_pnginfo"
+   ]
+  },
+  "is_input_list": false,
+  "output": [],
+  "output_is_list": [],
+  "output_name": [],
+  "output_tooltips": [],
+  "output_matchtypes": null,
+  "name": "SaveGLB",
+  "display_name": "Save 3D Model",
+  "description": "",
+  "python_module": "comfy_extras.nodes_save_3d",
+  "category": "3d",
+  "output_node": true,
+  "deprecated": false,
+  "experimental": false,
+  "dev_only": false,
+  "api_node": false,
+  "price_badge": null,
+  "search_aliases": [
+   "export 3d model",
+   "save mesh"
+  ],
+  "essentials_category": "Basics",
+  "has_intermediate_output": false
+ }
+}

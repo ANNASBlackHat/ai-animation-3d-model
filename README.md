@@ -60,6 +60,27 @@ Turntables (rendered from the GLBs, 12 azimuths):
 
 </details>
 
+## Direct3D-V3 refinement on free Colab (TRELLIS.2 → Direct3D-V3)
+
+Following the agent brief in `~/Downloads/Direct3D-V3 on free Colab agent brief.md`
+(ComfyUI headless via API, INT8 weights, geometry-only coarse + refinement):
+
+![Maya coarse vs Direct3D refined](outputs/comparisons/Maya_direct3d_coarse_vs_refined.png)
+
+| Stage | Wall | Peak VRAM | Output |
+|---|---|---|---|
+| TRELLIS.2 coarse (grid 32, no texture) | 90s | 6,087MB | `Maya_trellis2_coarse_geometry.glb` (25MB, 1.49M faces) |
+| Direct3D-V3 refine 512→1024 (15 steps, CFG 4) | 225s | 7,879MB | refined512 (25MB) + refined1024 (116MB*) |
+| Direct3D-V3 1536 (fresh session) | 717s | 10,607MB | refined1536 (208MB*) |
+
+\*Full-res 1024/1536 GLBs exceed GitHub's 100MB file limit — repo carries 250k-face previews
+(`*_preview250k.glb`); full meshes are reproducible from the notebook.
+Refinement removes the coarse mesh's contour ripples and yields smooth, detailed *untextured*
+geometry (crisp glasses/pupils/lips/hair grooves) — best face geometry of all models tested,
+but still needs texture + retopo + rigging for production.
+Full metrics, failures, and versions: [`outputs/DIRECT3D_V3_REPORT.md`](outputs/DIRECT3D_V3_REPORT.md) ·
+Repro notebook: [`notebooks/Direct3D-V3_free_Colab.ipynb`](notebooks/Direct3D-V3_free_Colab.ipynb)
+
 ## Results
 
 ### Maya (all models compared)

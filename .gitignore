@@ -5,3 +5,6 @@ work/*.log
 outputs/renders/im_texture.png
 outputs/sf3d_set/
 outputs/comparisons/turntable_frames/
+outputs/Maya_direct3d_refined1024.glb
+outputs/Maya_direct3d_refined1536.glb
+work/chunks/

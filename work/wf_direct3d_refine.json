@@ -1,0 +1,214 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "Maya_square.png"
+   }
+  },
+  "2": {
+   "class_type": "LoadBackgroundRemovalModel",
+   "inputs": {
+    "bg_removal_name": "birefnet.safetensors"
+   }
+  },
+  "3": {
+   "class_type": "RemoveBackground",
+   "inputs": {
+    "bg_removal_model": [
+     "2",
+     0
+    ],
+    "image": [
+     "1",
+     0
+    ]
+   }
+  },
+  "4": {
+   "class_type": "Load3DAdvanced",
+   "inputs": {
+    "model_file": "3d/coarse_trellis2_Maya.glb",
+    "viewport_state": {},
+    "width": 1024,
+    "height": 1024
+   }
+  },
+  "5": {
+   "class_type": "Get3DComponents",
+   "inputs": {
+    "model_3d": [
+     "4",
+     0
+    ]
+   }
+  },
+  "6": {
+   "class_type": "CLIPVisionLoader",
+   "inputs": {
+    "clip_name": "dino_v3_vit_h_bf16.safetensors"
+   }
+  },
+  "7": {
+   "class_type": "Direct3DV3Conditioning",
+   "inputs": {
+    "clip_vision": [
+     "6",
+     0
+    ],
+    "resolution": "512",
+    "mesh": [
+     "5",
+     0
+    ],
+    "front_image": [
+     "1",
+     0
+    ],
+    "front_mask": [
+     "3",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "direct3d_v3_512_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "9": {
+   "class_type": "KSampler",
+   "inputs": {
+    "seed": 42,
+    "steps": 15,
+    "cfg": 4.0,
+    "sampler_name": "euler",
+    "scheduler": "normal",
+    "denoise": 1.0,
+    "model": [
+     "8",
+     0
+    ],
+    "positive": [
+     "7",
+     0
+    ],
+    "negative": [
+     "7",
+     1
+    ],
+    "latent_image": [
+     "7",
+     2
+    ]
+   }
+  },
+  "10": {
+   "class_type": "Direct3DV3Decode",
+   "inputs": {
+    "samples": [
+     "9",
+     0
+    ]
+   }
+  },
+  "11": {
+   "class_type": "MeshToFile3D",
+   "inputs": {
+    "mesh": [
+     "10",
+     0
+    ]
+   }
+  },
+  "12": {
+   "class_type": "SaveGLB",
+   "inputs": {
+    "mesh": [
+     "11",
+     0
+    ],
+    "filename_prefix": "3d/refined512_Maya"
+   }
+  },
+  "13": {
+   "class_type": "Direct3DV3UpsampleStage",
+   "inputs": {
+    "positive": [
+     "7",
+     0
+    ],
+    "samples": [
+     "9",
+     0
+    ],
+    "resolution": "1024"
+   }
+  },
+  "14": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "direct3d_v3_1024_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "15": {
+   "class_type": "KSampler",
+   "inputs": {
+    "seed": 42,
+    "steps": 15,
+    "cfg": 4.0,
+    "sampler_name": "euler",
+    "scheduler": "normal",
+    "denoise": 1.0,
+    "model": [
+     "14",
+     0
+    ],
+    "positive": [
+     "13",
+     0
+    ],
+    "negative": [
+     "13",
+     1
+    ],
+    "latent_image": [
+     "13",
+     2
+    ]
+   }
+  },
+  "16": {
+   "class_type": "Direct3DV3Decode",
+   "inputs": {
+    "samples": [
+     "15",
+     0
+    ]
+   }
+  },
+  "17": {
+   "class_type": "MeshToFile3D",
+   "inputs": {
+    "mesh": [
+     "16",
+     0
+    ]
+   }
+  },
+  "18": {
+   "class_type": "SaveGLB",
+   "inputs": {
+    "mesh": [
+     "17",
+     0
+    ],
+    "filename_prefix": "3d/refined1024_Maya"
+   }
+  }
+ },
+ "client_id": "74d3c115-ce9e-4c9b-845a-15c2decd78d8"
+}

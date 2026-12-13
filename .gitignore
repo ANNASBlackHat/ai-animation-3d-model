@@ -4,3 +4,4 @@ __pycache__/
 work/*.log
 outputs/renders/im_texture.png
 outputs/sf3d_set/
+outputs/comparisons/turntable_frames/

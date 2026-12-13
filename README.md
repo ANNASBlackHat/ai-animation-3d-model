@@ -44,6 +44,11 @@ ghosted double-image (InstantMesh), coherent rings with pupils (TRELLIS.2):
 
 ![Maya: original vs SF3D vs InstantMesh vs TRELLIS.2](outputs/comparisons/Maya_models_faceoff.png)
 
+Turntables (rendered from the GLBs, 12 azimuths):
+
+![Maya TRELLIS.2 turntable](outputs/comparisons/Maya_trellis2_turntable.gif)
+![Maya Stable Fast 3D turntable](outputs/comparisons/Maya_sf3d_turntable.gif)
+
 <details>
 <summary>Per-character: original vs Stable Fast 3D (front + back)</summary>
 

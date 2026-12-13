@@ -33,6 +33,28 @@ Hugging Face ZeroGPU Spaces). Four AI-generated character references were used
    SF3D weights are HF-gated (used an ungated mirror); TRELLIS.2's official Space needs a
    ZeroGPU duration above the free cap (used a community mirror instead).
 
+## Visual results
+
+**Interactive 3D viewer:** https://annasblackhat.github.io/ai-animation-3d-model/ —
+drag to rotate the actual GLB meshes (Maya ×3 models + Troy/Einstein/Specialist), with the
+original reference beside each model.
+
+Same Maya input through three models (front view). Note the glasses: spiral decal (SF3D),
+ghosted double-image (InstantMesh), coherent rings with pupils (TRELLIS.2):
+
+![Maya: original vs SF3D vs InstantMesh vs TRELLIS.2](outputs/comparisons/Maya_models_faceoff.png)
+
+<details>
+<summary>Per-character: original vs Stable Fast 3D (front + back)</summary>
+
+![Maya original vs SF3D](outputs/comparisons/Maya_original_vs_sf3d.png)
+![Troy original vs SF3D](outputs/comparisons/Troy_original_vs_sf3d.png)
+![Albert-Einstein original vs SF3D](outputs/comparisons/Albert-Einstein_original_vs_sf3d.png)
+![Specialist original vs SF3D](outputs/comparisons/Specialist_original_vs_sf3d.png)
+![Maya original vs TRELLIS.2](outputs/comparisons/Maya_original_vs_trellis2.png)
+
+</details>
+
 ## Results
 
 ### Maya (all models compared)

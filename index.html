@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image-to-3D Character Benchmark — Interactive Viewer</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0 auto; max-width: 1100px; padding: 20px; background:#f6f7f9; color:#111; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color:#444; margin: 0 0 16px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin: 12px 0; }
+  button { padding: 8px 14px; border-radius: 999px; border: 1px solid #bbb; background:#fff; cursor:pointer; font-size:.95rem; }
+  button.active { background:#111; color:#fff; border-color:#111; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; }
+  .viewer { flex: 2 1 520px; background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .ref { flex: 1 1 260px; background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,.08); padding:12px; text-align:center; }
+  .ref img { max-width:100%; border-radius:8px; }
+  model-viewer { width:100%; height:68vh; min-height:420px; border-radius:16px; }
+  .hint { color:#555; font-size:.9rem; }
+  a { color:#0969da; }
+</style>
+</head>
+<body>
+  <h1>Image-to-3D Character Benchmark</h1>
+  <p class="sub">Drag to rotate · scroll to zoom · right-drag to pan.
+  Results from <a href="https://github.com/ANNASBlackHat/ai-animation-3d-model">this benchmark</a>
+  (Stable Fast 3D / InstantMesh / TRELLIS.2 on free Colab T4 + HF Spaces).</p>
+
+  <div class="btns" id="btns"></div>
+
+  <div class="row">
+    <div class="viewer">
+      <model-viewer id="mv" camera-controls auto-rotate auto-rotate-delay="800"
+        shadow-intensity="1" environment-image="neutral" alt="3D character model"></model-viewer>
+    </div>
+    <div class="ref">
+      <div class="hint">Original reference image</div>
+      <img id="refimg" alt="Original character reference">
+      <div class="hint" id="caption"></div>
+    </div>
+  </div>
+
+  <p class="hint">Note: meshes are dense/raw generator output (not retopologized or rigged).
+  Maya TRELLIS.2 is ~143k faces; SF3D models are remeshed to ~30k vertices.</p>
+
+<script>
+const MODELS = [
+  { label: "Maya — TRELLIS.2 1024", src: "outputs/Maya_trellis2_mirror1024.glb",
+    ref: "character/Maya.jpeg", caption: "Maya — TRELLIS.2 (1024 cascade, HF Space)" },
+  { label: "Maya — Stable Fast 3D", src: "outputs/Maya_sf3d_30k.glb",
+    ref: "character/Maya.jpeg", caption: "Maya — Stable Fast 3D (Colab T4)" },
+  { label: "Maya — InstantMesh-base", src: "outputs/Maya_im_base.glb",
+    ref: "character/Maya.jpeg", caption: "Maya — InstantMesh-base (Colab T4)" },
+  { label: "Troy — Stable Fast 3D", src: "outputs/Troy_sf3d_30k.glb",
+    ref: "character/Troy.jpeg", caption: "Troy — Stable Fast 3D (Colab T4)" },
+  { label: "Albert Einstein — Stable Fast 3D", src: "outputs/Albert-Einstein_sf3d_30k.glb",
+    ref: "character/Albert-Einstein.jpeg", caption: "Albert Einstein — Stable Fast 3D (Colab T4)" },
+  { label: "Specialist — Stable Fast 3D", src: "outputs/Specialist_sf3d_30k.glb",
+    ref: "character/Specialist.jpeg", caption: "Specialist — Stable Fast 3D (Colab T4)" },
+];
+const mv = document.getElementById("mv");
+const refimg = document.getElementById("refimg");
+const caption = document.getElementById("caption");
+const btns = document.getElementById("btns");
+function select(i, btn) {
+  document.querySelectorAll(".btns button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  mv.src = MODELS[i].src;
+  refimg.src = MODELS[i].ref;
+  caption.textContent = MODELS[i].caption;
+}
+MODELS.forEach((m, i) => {
+  const b = document.createElement("button");
+  b.textContent = m.label;
+  b.onclick = () => select(i, b);
+  btns.appendChild(b);
+  if (i === 0) select(0, b);
+});
+</script>
+</body>
+</html>

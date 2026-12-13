@@ -8,3 +8,5 @@ outputs/comparisons/turntable_frames/
 outputs/Maya_direct3d_refined1024.glb
 outputs/Maya_direct3d_refined1536.glb
 work/chunks/
+outputs/Maya_direct3d100k_painted.glb
+outputs/Maya_direct3d100k_textured.glb

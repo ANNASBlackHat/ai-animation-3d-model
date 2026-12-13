@@ -71,6 +71,58 @@ Notes:
 - Workflows/scripts: `work/workflow_trellis_coarse.py`, `work/workflow_direct3d_refine.py`, `work/workflow_direct3d_1536.py`, `work/run_prompt.py`, `work/install_comfyui.sh`, `work/download_models.sh`
 - Exact ComfyUI version above; server started as `python3 main.py --listen 127.0.0.1 --port 8188 --preview-method none` (no `--use-ck-attention`)
 
+## Addendum — decimation to 100k + texturing tests (2026-12-13, later session)
+
+The 6.8M-face refined mesh is far too heavy for animation. Decimated locally
+(fast-simplification quadric, original kept untouched):
+`Maya_direct3d_refined1024_100k.glb` — **46,150 verts / 100,000 faces, 1.94MB**.
+Face/glasses/hair features survive; facets show under flat shading (smooth normals in a
+real viewer look cleaner).
+
+### TRELLIS.2 voxel-colour transfer onto the refined mesh — partial failure
+
+Single ComfyUI graph: regenerated TRELLIS.2 shape+texture, then (a) `PaintMesh` and
+(b) `UnwrapMesh → BakeTextureFromVoxel(reference=dense TRELLIS shape) → ApplyTextureToMesh`
+onto the decimated refined mesh (`work/workflow_texture_transfer.py`).
+
+- **PaintMesh:** saved, but vertex-colour stats show most vertices near-black
+  (hoodie-region median RGB ≈ (0.003, 0.026, 0.020)); only sparse speckles landed.
+  Rendered result: black hoodie, red-speckled sleeves. **Transfer does not align.**
+- **BakeTextureFromVoxel:** saved (`Maya_direct3d100k_textured.glb`, local only), colours in
+  the right regions (dark-teal hoodie, dark pants, white shoes) but ~2 stops too dark,
+  crackle-speckled, with skin patches bleeding through sleeves/back.
+- Unwrap failures on T4 (both segmenters): `pec` and `adaptive` both die in LSCM
+  parameterisation with `torch.AcceleratorError: CUDA error: no kernel image is available
+  for execution on the device` (the `adaptive` path still calls the GPU LSCM solver).
+  Workaround used: patch that one call site in our VM copy of
+  `nodes_mesh_postprocess.py:3075` to CPU (`device="cpu"`), restart, rerun — bake then
+  completed (unwrap 489.5s CPU; total prompt 620s, peak VRAM 10,057MB).
+
+Verdict: TRELLIS.2's texture stage is built around its own shape latent/voxel frame and
+does **not** cleanly fit the refined mesh. The other agent's scepticism was correct.
+
+### UltraTex (PixelArtistry / MostAadTech modular nodes) — works on Linux Colab with patches
+
+Author states Linux is **untested** (Windows/RTX 5080, 48GB RAM). On this T4/13.6GB VM:
+
+- `install_ultratex_linux.sh` completed (pinned node packs, SHA-checked models ~12.4GB:
+  FLUX.2 klein 9B Q4_0 GGUF 5.2GB, Qwen3-8B Q6_K 6.3GB, flux2 VAE, LoRA, decoder).
+  Note FLUX.2 klein base is under the **FLUX Non-Commercial License**.
+- Failure 1: `RuntimeError: UltraTex xatlas unwrap requested but xatlas is unavailable: No module named 'xatlas'` → `pip install xatlas`.
+- Failure 2: prepare-stage moderngl render → `Exception: (standalone) XOpenDisplay: cannot open display` → ran server under `Xvfb :99`.
+- Failure 3: sparse sampling → `RuntimeError: UltraTex sparse backend unavailable: OutOfResources: out of resource: shared memory, Required: 98304, Hardware limit: 65536` (T4 SM75 cap) → patched the two hardcoded `"sparse"` args in `simple.py:592,625` to `"dense_debug"`.
+- **Success (4 steps, 6 views @1024, 2048 bake, xatlas unwrap):** server prompt 360.20s,
+  bake 2.76s, coverage 33.8% surface / 65.8% texels completed → `Maya_direct3d100k_ultratex.glb` (5.5MB, 101,058 v / 100,000 f).
+- **Success (25 steps, cached prepare):** wall 430s, peak VRAM 12,961MB, peak RAM ≈11,785MB
+  → `Maya_direct3d100k_ultratex25.glb`. Visually near-identical to 4-step at character scale.
+
+Result vs TRELLIS.2 Space GLB (see `comparisons/Maya_space_vs_direct3d_ultratex.png`):
+UltraTex correctly colours front *and* back (bright teal, clean pants, covered back hair —
+the Space GLB has a skin slit in its back hair), with smoother refined geometry; its front
+face/skin texture is grainier and glasses thinner than the Space GLB's native texture.
+**Usable character at ~100k faces: yes — refined geometry + UltraTex is the best complete
+local result; still needs retopo cleanup + rigging.**
+
 ## Caveats
 
 - Free-tier Colab FAQ prohibits remote shells / interacting *primarily* via a web UI on free

@@ -81,6 +81,18 @@ but still needs texture + retopo + rigging for production.
 Full metrics, failures, and versions: [`outputs/DIRECT3D_V3_REPORT.md`](outputs/DIRECT3D_V3_REPORT.md) ·
 Repro notebook: [`notebooks/Direct3D-V3_free_Colab.ipynb`](notebooks/Direct3D-V3_free_Colab.ipynb)
 
+**Decimation + texturing test (follow-up):** the refined-1024 mesh decimated to
+**100k faces** (1.9MB; original kept). TRELLIS.2's own voxel-colour transfer
+(PaintMesh/BakeTexture) does *not* cleanly fit the refined mesh (mostly-unpainted vertices,
+darkened colours, skin bleeding through sleeves). **UltraTex** (FLUX.2-klein multiview
+painting, Linux-untested upstream) ran on the T4 after three documented patches
+(xatlas install, Xvfb display, dense-debug backend) and produced the best complete local
+character: correct colours front and back, no back-hair slit. Head-to-head vs the
+TRELLIS.2 Space GLB — Space wins front texture fidelity, UltraTex wins back coherence and
+geometry smoothness:
+
+![Maya: TRELLIS.2 Space GLB vs Direct3D 100k + UltraTex](outputs/comparisons/Maya_space_vs_direct3d_ultratex.png)
+
 ## Results
 
 ### Maya (all models compared)

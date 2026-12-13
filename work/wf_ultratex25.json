@@ -1,0 +1,181 @@
+{
+ "prompt": {
+  "53": {
+   "class_type": "UTXLoadMeshV2",
+   "inputs": {
+    "mesh_file": "3d/refined1024_100k.glb",
+    "file_path": "",
+    "copy_uvs": false
+   }
+  },
+  "44": {
+   "class_type": "UTXUnwrapMeshUVV25",
+   "inputs": {
+    "mesh": [
+     "53",
+     0
+    ],
+    "atlas_size": 2048,
+    "uv_mode": "xatlas",
+    "padding": 16
+   }
+  },
+  "3": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "Maya_square.png"
+   }
+  },
+  "30": {
+   "class_type": "LoadBackgroundRemovalModel",
+   "inputs": {
+    "bg_removal_name": "birefnet.safetensors"
+   }
+  },
+  "31": {
+   "class_type": "RemoveBackground",
+   "inputs": {
+    "bg_removal_model": [
+     "30",
+     0
+    ],
+    "image": [
+     "3",
+     0
+    ]
+   }
+  },
+  "45": {
+   "class_type": "UTXPrepareTextureV25",
+   "inputs": {
+    "mesh": [
+     "44",
+     0
+    ],
+    "reference": [
+     "3",
+     0
+    ],
+    "mask": [
+     "31",
+     0
+    ],
+    "alignment": "center",
+    "mask_polarity": "foreground",
+    "normal_mode": "auto_smooth",
+    "normal_view_resolution": 1024,
+    "camera_fit": "custom",
+    "image_margin_percent": 0.0,
+    "image_padding_pixels": 0,
+    "reference_zoom": 1.0
+   }
+  },
+  "5": {
+   "class_type": "UnetLoaderGGUF",
+   "inputs": {
+    "unet_name": "flux-2-klein-base-9b-Q4_0.gguf"
+   }
+  },
+  "6": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "flux2-vae.safetensors"
+   }
+  },
+  "7": {
+   "class_type": "CLIPLoaderGGUF",
+   "inputs": {
+    "clip_name": "Qwen3-8B-Q6_K.gguf",
+    "type": "flux2"
+   }
+  },
+  "8": {
+   "class_type": "UTXTextEncode",
+   "inputs": {
+    "clip": [
+     "7",
+     0
+    ],
+    "text": ""
+   }
+  },
+  "47": {
+   "class_type": "UTXTextEncode",
+   "inputs": {
+    "clip": [
+     "7",
+     0
+    ],
+    "text": ""
+   }
+  },
+  "9": {
+   "class_type": "UTXGenerateTextureViewsV23",
+   "inputs": {
+    "source": [
+     "45",
+     0
+    ],
+    "model": [
+     "5",
+     0
+    ],
+    "vae": [
+     "6",
+     0
+    ],
+    "positive": [
+     "8",
+     0
+    ],
+    "negative": [
+     "47",
+     0
+    ],
+    "lora_name": "ultratex_flux2.safetensors",
+    "lora_strength": 1.0,
+    "decoder_name": "ultratex_flux2_decoder.pt",
+    "task": "albedo",
+    "view_resolution": 1024,
+    "view_count": 6,
+    "seed": 0,
+    "steps": 25,
+    "guidance": 4.0,
+    "denoise": 1.0,
+    "sparse_retention": 0.2,
+    "extra_angle_mode": "guided",
+    "extra_denoise": 1.0,
+    "extra_steps": 4,
+    "tiled_decode": true
+   }
+  },
+  "49": {
+   "class_type": "UTXFastSurfaceTextureBaker",
+   "inputs": {
+    "albedo_setup": [
+     "9",
+     3
+    ],
+    "albedo_views": [
+     "9",
+     0
+    ],
+    "texture_size": 2048,
+    "completion": "surface_fill",
+    "upscale_mode": "fast_detail",
+    "device": "auto"
+   }
+  },
+  "13": {
+   "class_type": "SaveGLB",
+   "inputs": {
+    "mesh": [
+     "49",
+     0
+    ],
+    "filename_prefix": "3d/ultratex100k25_Maya"
+   }
+  }
+ },
+ "client_id": "4fe0c008-74c1-4060-bf08-45301088404b"
+}

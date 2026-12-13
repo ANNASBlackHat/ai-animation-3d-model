@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+work/*.log
+outputs/renders/im_texture.png
+outputs/sf3d_set/

@@ -93,6 +93,13 @@ geometry smoothness:
 
 ![Maya: TRELLIS.2 Space GLB vs Direct3D 100k + UltraTex](outputs/comparisons/Maya_space_vs_direct3d_ultratex.png)
 
+**Rigging experiment (Maya):** UniRig skeleton prediction works on a T4 (52 bones in 72s,
+after disabling FlashAttention paths), but its skinning checkpoint needs FlashAttention-class
+hardware (T4/SM75 has no kernels; SDPA substitution breaks checkpoint weights).
+Fallback scripted Blender rig delivered (`Maya_blender_rigged_v2.glb`, 21 joints):
+arm-raise/head-turn pose tests pass; leg chain still needs axis/weight fixes.
+Details: [`outputs/RIGGING_REPORT.md`](outputs/RIGGING_REPORT.md), pose renders in `outputs/posetests_v2/`.
+
 ## Results
 
 ### Maya (all models compared)

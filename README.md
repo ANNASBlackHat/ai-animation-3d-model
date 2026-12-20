@@ -100,6 +100,48 @@ Fallback scripted Blender rig delivered (`Maya_blender_rigged_v2.glb`, 21 joints
 arm-raise/head-turn pose tests pass; leg chain still needs axis/weight fixes.
 Details: [`outputs/RIGGING_REPORT.md`](outputs/RIGGING_REPORT.md), pose renders in `outputs/posetests_v2/`.
 
+## Apple FLiTo (`ml-flito`) on free Colab T4 (`farmer.png` + `Maya.png`)
+
+Evaluated [`apple-aiml-research/ml-flito`](https://github.com/apple-aiml-research/ml-flito)
+(1-step, 4-step DMD-init, and 25-step flow-matching teacher) on a free Colab T4 (15 GB VRAM,
+12 GB system RAM) using its **SDF mesh** decoder (`.glb` with per-vertex colours):
+
+![Farmer: original vs FLiTo 1-step vs 4-step vs 25-step teacher](outputs/comparisons/farmer_flito_comparison.png)
+
+| Model | Character | Gen (VRAM) | SDF Mesh (VRAM) | Output | Mesh |
+|---|---|---|---|---|---|
+| `flito_1step` (1 step, meanflow) | `farmer` | 4.66s (8,951MB) | 7.37s (10,450MB) | `outputs/flito/farmer_flito_1step_sdf.glb` (9.10MB) | 149k v / 298k f |
+| `flito_4step_dmdinit` (4 steps, euler) | `farmer` | 10.98s (8,175MB) | 8.43s (9,652MB) | `outputs/flito/farmer_flito_4step_dmdinit_sdf.glb` (10.09MB) | 165k v / 330k f |
+| `flito_teacher_fm` (25 Heun steps, CFG 3) | `farmer` | 212.30s (8,321MB) | 13.10s (9,643MB) | `outputs/flito/farmer_flito_teacher_fm_sdf.glb` (10.95MB) | 179k v / 359k f |
+| `flito_1step` (1 step, meanflow) | `Maya` | 3.05s (9,165MB) | 1.43s (9,661MB) | `outputs/flito/Maya_flito_1step_sdf.glb` (7.46MB) | 122k v / 244k f |
+| `flito_4step_dmdinit` (4 steps, euler) | `Maya` | 9.23s (8,404MB) | 1.87s (8,885MB) | `outputs/flito/Maya_flito_4step_dmdinit_sdf.glb` (7.69MB) | 126k v / 252k f |
+| `flito_teacher_fm` (25 Heun steps, CFG 3) | `Maya` | 211.01s (8,548MB) | 1.49s (8,881MB) | `outputs/flito/Maya_flito_teacher_fm_sdf.glb` (7.77MB) | 127k v / 255k f |
+
+**T4 / 12 GB RAM adaptation notes:**
+- `ml-flito` targets Ampere+ (`8.0;9.0;10.0`) with `flash-attn` and `bfloat16`. On T4 (SM 7.5):
+  installed `torch 2.9.1+cu128`, `xformers 0.0.33.post2`, `spconv-cu126`, minimal `cuda-nvcc-12-8`
+  to build `pytorch3d 0.7.9` (`TORCH_CUDA_ARCH_LIST=7.5`), stubbed `kaolin.utils.testing.check_tensor`
+  and `spz`, set `ATTN_BACKEND=xformers` + `TORCH_COMPILE_DISABLE=1`, and mapped `bfloat16` autocast
+  to `float16`.
+- `LiToDiTTrainer` init spikes >12 GB CPU RAM on Colab; resolved by setting `skip_fd_losses=True`,
+  `torch.load(..., mmap=True)`, and instantiating under `with torch.device("cuda"):` (~6.8 GB RAM,
+  ~8.1 GB VRAM).
+- **Quality takeaway:** Surprisingly strong on stylized characters despite Objaverse training —
+  `Maya` gets coherent glasses and pupils (comparable to TRELLIS.2), and `farmer` (T-pose) gets
+  clean front/back geometry, fingers, and apron details even at 1 step (~4.7s), with `teacher_fm`
+  giving the sharpest surface and boot/apron detail. Outputs are non-watertight vertex-colored meshes
+  (AMLR non-commercial research license).
+
+**Rigging & skinning (`farmer_flito_rigged.glb`):**
+`farmer_flito_teacher_fm_sdf.glb` (179k verts, 359k faces) was canonicalized to upright Z-up
+(`export_yup=True` in GLB) and rigged/skinned in headless Blender 4.2 (`bpy`) with a 21-bone
+T-pose armature, aligned bone rolls `(0, -1, 0)` for sagittal knee/spine bending, strict arm-zone
+isolation, and smooth head/neck blending → [`outputs/farmer_flito_rigged.glb`](outputs/farmer_flito_rigged.glb)
+(13.7 MB). Arm raise, head turn, leg lift, and crouch pose tests all pass cleanly (minor apron-skirt
+stretch during deep crouch since the apron is part of the single unsegmented SDF mesh):
+
+![Farmer rig pose tests](outputs/comparisons/farmer_rig_posetests.png)
+
 ## Results
 
 ### Maya (all models compared)
